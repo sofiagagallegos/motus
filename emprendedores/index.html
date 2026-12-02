@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>MOTUS Go · Marca, contenido y web para emprendedores</title>
+<title>MOTUS Start · Marca, contenido y web para emprendedores</title>
 <meta name="description" content="Marca, contenido y web para emprendedores que están empezando. Elige solo lo que necesitas, cuando lo necesitas. Una línea de MOTUS.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,26 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 .gira{animation:gira 22s linear infinite}
 .rebota{animation:rebota 3.2s ease-in-out infinite}
 .marquee{display:flex;width:max-content;animation:cinta 32s linear infinite}
-@media (prefers-reduced-motion:reduce){.despega,.flota,.gira,.rebota,.marquee{animation:none}html{scroll-behavior:auto}}
+@keyframes cinta-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.marquee-r{display:flex;width:max-content;animation:cinta-r 38s linear infinite}
+@keyframes sello{to{transform:rotate(360deg)}}
+.sello{animation:sello 16s linear infinite}
+@keyframes palabra-in{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.palabra{display:inline-block;animation:palabra-in .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.late{animation:late 2.4s ease-in-out infinite}
+html.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+.card-pilar{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card-pilar:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(13,61,53,.14)}
+.card-pilar .formas>*{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card-pilar:hover .formas>*{transform:translate(-14px,10px) rotate(-20deg) scale(1.15)}
+.svc{transition:background .25s,padding .25s;border-radius:14px}
+.svc:hover{background:var(--fondo);padding-left:12px;padding-right:12px}
+.svc a.q{transition:transform .25s}.svc:hover a.q{transform:translateX(4px)}
+.btn .fl{display:inline-block;transition:transform .25s}.btn:hover .fl{transform:translateX(5px)}
+.barra-fill{transition:width 1s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.despega,.flota,.gira,.rebota,.marquee,.marquee-r,.sello,.late,.palabra{animation:none}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}[data-par]{transform:none!important}}
 @media (max-width:880px){.hero-grid{grid-template-columns:1fr!important}.hero-art{min-height:380px!important}}
 @media (max-width:600px){.quien{grid-template-columns:1fr!important}.quien>div:first-child{width:140px!important;height:140px!important}}
 </style>
@@ -91,16 +110,16 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 <div class="hero-grid" style="display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:center;background:var(--durazno);border-radius:40px;overflow:hidden;position:relative">
 <div style="padding:clamp(32px,5vw,68px);display:flex;flex-direction:column;gap:22px;position:relative;z-index:2">
 <p class="eyebrow" style="margin:0;align-self:flex-start">Para emprendedores que están empezando</p>
-<h1 style="font-size:clamp(46px,6.4vw,86px);line-height:.96;letter-spacing:-.05em">Tu idea,<br>lista para <span style="position:relative;white-space:nowrap"><span style="position:relative;z-index:1">despegar.</span><span aria-hidden="true" style="position:absolute;left:-2%;right:-2%;bottom:.04em;height:.32em;background:var(--naranja);border-radius:999px;z-index:0"></span></span></h1>
+<h1 style="font-size:clamp(46px,6.4vw,86px);line-height:.96;letter-spacing:-.05em" aria-label="Tu idea, lista para despegar.">Tu <span id="rota" aria-hidden="true" style="display:inline-block;color:var(--naranja-txt);min-width:3.2ch"><span class="palabra">idea</span></span>,<br><span aria-hidden="true">lista para</span> <span style="position:relative;white-space:nowrap"><span style="position:relative;z-index:1" aria-hidden="true">despegar.</span><span aria-hidden="true" style="position:absolute;left:-2%;right:-2%;bottom:.04em;height:.32em;background:var(--naranja);border-radius:999px;z-index:0"></span></span></h1>
 <p class="lead" style="margin:0;max-width:520px;color:var(--texto)">Marca, contenido y web para que tu emprendimiento arranque con una identidad clara y coherente. Elige solo lo que necesitas, cuando lo necesitas.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
-<a href="#servicios" class="btn btn-v">Ver servicios</a>
+<a href="#servicios" class="btn btn-v">Ver servicios <span class="fl" aria-hidden="true">→</span></a>
 <a href="#test" class="btn btn-b">Haz el test gratis</a>
 </div>
 </div>
 <div class="hero-art" aria-hidden="true" style="position:relative;min-height:520px;height:100%">
 <span class="dot gira" style="right:-90px;top:-90px;width:320px;height:320px;background:conic-gradient(from 0deg,var(--naranja) 0 25%,#FF9A66 0 50%,var(--naranja) 0 75%,#FF9A66 0)"></span>
-<span class="dot flota" style="left:6%;top:10%;width:64px;height:64px;background:var(--lima)"></span>
+<span class="dot" data-par="-0.12" style="left:6%;top:10%;width:64px;height:64px;background:var(--lima)"></span>
 <span class="pildora rebota" style="--r:-35deg;right:10%;bottom:16%;width:120px;height:46px;background:var(--verde)"></span>
 <span class="dot" style="left:-30px;bottom:-40px;width:160px;height:160px;background:var(--lima)"></span>
 <!-- trayectoria de despegue -->
@@ -110,6 +129,10 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 <span class="dot despega" style="--dx:200px;--dy:-220px;left:12%;bottom:22%;width:22px;height:22px;background:var(--lima);animation-delay:2.4s"></span>
 <div class="foto" style="position:absolute;left:18%;top:20%;width:56%;transform:rotate(-5deg)"><span class="cinta" style="background:var(--lima)"></span><img src="img/foto-emprendedor.jpg" alt="" style="aspect-ratio:4/3;object-fit:cover;width:100%"></div>
 <div class="foto" style="position:absolute;right:7%;bottom:8%;width:46%;transform:rotate(6deg)"><span class="cinta" style="background:var(--naranja)"></span><img src="img/foto-equipo.jpg" alt="" style="aspect-ratio:4/3;object-fit:cover;object-position:35% 50%;width:100%"></div>
+<div style="position:absolute;right:4%;top:6%;width:128px;height:128px">
+<svg class="sello" viewBox="0 0 120 120" style="width:100%;height:100%"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><circle cx="60" cy="60" r="58" fill="#fff"/><text font-family="Plus Jakarta Sans,sans-serif" font-size="11.2" font-weight="800" letter-spacing="2.2" fill="#0D3D35"><textPath href="#circ">MARCA · CONTENIDO · WEB · VENTAS · </textPath></text></svg>
+<span class="dot late" style="left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;background:var(--naranja)"></span>
+</div>
 <span class="pill rebota" style="--r:-6deg;position:absolute;left:10%;bottom:10%;background:#fff;color:var(--verde);font-size:15px;padding:10px 18px;box-shadow:0 10px 24px rgba(13,61,53,.15)">✓ Sin paquetes cerrados</span>
 </div>
 </div>
@@ -120,15 +143,19 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 <div aria-hidden="true" style="margin:40px 0 0;background:var(--verde);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.2deg)">
 <div class="marquee" id="franja" style="font-weight:800;font-size:clamp(18px,2vw,24px);gap:0"></div>
 </div>
+<div aria-hidden="true" style="margin:-14px 0 0;background:var(--lima);color:var(--verde);overflow:hidden;padding:14px 0;transform:rotate(1.4deg);position:relative;z-index:-1">
+<div class="marquee-r" id="franja2" style="font-weight:800;font-size:clamp(16px,1.8vw,20px);gap:0"></div>
+</div>
 
 <!-- HOLA -->
-<section style="padding:104px 0 48px">
+<section style="padding:104px 0 48px;position:relative">
+<span class="dot" data-par="-0.2" aria-hidden="true" style="right:4%;top:40px;width:40px;height:40px;background:var(--naranja)"></span><span class="pildora" data-par="0.15" aria-hidden="true" style="left:3%;bottom:0;width:90px;height:30px;background:var(--lima);transform:rotate(-20deg)"></span>
 <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px 72px;align-items:center">
-<div>
+<div class="rv">
 <p class="eyebrow n">Hola</p>
 <h2>Emprender son mil decisiones a la vez.</h2>
 </div>
-<div>
+<div class="rv" style="transition-delay:.12s">
 <p class="lead" style="margin:0 0 16px">El nombre, el logo, qué publicar, dónde vender, cuánto cobrar. Te ayudamos con cada una, por separado o en conjunto, para que tu marca se vea, suene y se sienta como una sola.</p>
 <p style="margin:0;color:var(--texto-2)">Somos la línea para emprendedores de <a href="../" style="font-weight:800">MOTUS</a>, una consultora de estrategia, marca y comunicación.</p>
 </div>
@@ -139,7 +166,7 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 <section id="servicios" style="padding:48px 0 104px">
 <div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:44px">
-<div style="max-width:760px">
+<div class="rv" style="max-width:760px">
 <p class="eyebrow">Servicios a la carta</p>
 <h2>Elige solo lo que necesitas.</h2>
 <p class="lead" style="margin:16px 0 0">¿Solo quieres tu logo? Listo. ¿Solo un calendario de contenidos? También. Cada servicio se contrata por separado, y si quieres más, los combinamos.</p>
@@ -149,8 +176,8 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 <div id="pilares" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:24px"></div>
 
 <!-- PACKS -->
-<div style="margin-top:32px;position:relative;overflow:hidden;background:var(--naranja);border-radius:36px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;align-items:center">
-<span class="dot flota" aria-hidden="true" style="right:-50px;top:-50px;width:180px;height:180px;background:#FF9A66"></span>
+<div class="rv" style="margin-top:32px;position:relative;overflow:hidden;background:var(--naranja);border-radius:36px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;align-items:center">
+<span class="dot" data-par="0.1" aria-hidden="true" style="right:-50px;top:-50px;width:180px;height:180px;background:#FF9A66"></span>
 <div style="position:relative">
 <p class="eyebrow" style="background:#fff">¿Prefieres un combo?</p>
 <h3 style="font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.03em">Packs para arrancar con todo.</h3>
@@ -174,13 +201,13 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 <section id="test" style="padding:104px 0;background:var(--lima-claro);position:relative;overflow:hidden">
 <span class="dot gira" aria-hidden="true" style="left:-120px;bottom:-120px;width:300px;height:300px;background:conic-gradient(var(--lima) 0 25%,#DCEE7A 0 50%,var(--lima) 0 75%,#DCEE7A 0)"></span>
 <div class="wrap" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 72px;align-items:start">
-<div>
+<div class="rv">
 <p class="eyebrow n">Gratis para tu marca</p>
 <h2>¿Tu marca está lista para vender?</h2>
 <p class="lead" style="margin:18px 0 0">Responde ocho afirmaciones y descubre qué le falta a tu emprendimiento y por dónde te conviene empezar.</p>
 <p style="margin:16px 0 0;font-size:14px;color:var(--texto-2)">Tus respuestas no se guardan ni se envían: el resultado aparece acá mismo.</p>
 </div>
-<div style="background:#fff;border-radius:30px;padding:clamp(22px,4vw,40px);box-shadow:0 14px 40px rgba(13,61,53,.1)">
+<div class="rv" style="transition-delay:.12s;background:#fff;border-radius:30px;padding:clamp(22px,4vw,40px);box-shadow:0 14px 40px rgba(13,61,53,.1)">
 <form id="qForm" novalidate></form>
 <div id="qRes" hidden tabindex="-1" style="outline:none"></div>
 </div>
@@ -189,7 +216,7 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 
 <!-- QUIEN -->
 <section id="quien" style="padding:104px 0">
-<div class="wrap quien" style="display:grid;grid-template-columns:auto 1fr;gap:32px 56px;align-items:center;max-width:980px">
+<div class="wrap quien rv" style="display:grid;grid-template-columns:auto 1fr;gap:32px 56px;align-items:center;max-width:980px">
 <div aria-hidden="true" style="position:relative;width:200px;height:200px">
 <span class="dot" style="inset:0;background:var(--durazno)"></span>
 <span class="dot" style="inset:16px;background:var(--naranja);display:flex;align-items:center;justify-content:center;color:var(--verde);font-weight:800;font-size:64px">S</span>
@@ -205,15 +232,16 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 
 <!-- CONTACTO -->
 <section id="contacto" style="padding:104px 0;background:var(--naranja);position:relative;overflow:hidden">
-<span class="pildora rebota" aria-hidden="true" style="--r:30deg;left:-40px;top:60px;width:220px;height:70px;background:#FF9A66"></span>
+<span class="pildora" data-par="-0.15" aria-hidden="true" style="transform:rotate(30deg);left:-40px;top:60px;width:220px;height:70px;background:#FF9A66"></span>
+<span class="dot" data-par="0.12" aria-hidden="true" style="right:8%;bottom:-40px;width:110px;height:110px;background:var(--lima)"></span>
 <div class="wrap" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px 72px;align-items:start">
-<div>
+<div class="rv">
 <p class="eyebrow" style="background:#fff">Escríbenos</p>
 <h2>Cuéntanos en qué está tu emprendimiento.</h2>
 <p class="lead" style="margin:18px 0 0;color:var(--verde)">Te respondemos con una propuesta a tu medida, sin compromiso.</p>
 <p style="margin:24px 0 0;font-weight:700;color:var(--verde)" id="mailTxt"></p>
 </div>
-<form id="cForm" style="background:#fff;border-radius:30px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 40px rgba(13,61,53,.15)">
+<form id="cForm" class="rv" style="transition-delay:.12s;background:#fff;border-radius:30px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 40px rgba(13,61,53,.15)">
 <label class="f">Tu nombre<input name="nombre" required></label>
 <label class="f">Tu emprendimiento<input name="emprendimiento"></label>
 <label class="f">¿Qué servicio te interesa?<select name="servicio" id="cServ"><option>Todavía no lo sé</option></select></label>
@@ -232,8 +260,9 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 </footer>
 
 <script>
+document.documentElement.classList.add('js');
 /* ==== Nombre de la submarca: se cambia acá ==== */
-const MARCA = { base: 'MOTUS', sufijo: 'Go' };
+const MARCA = { base: 'MOTUS', sufijo: 'Start' };
 const MAIL = 'hola.motusgroup@gmail.com'; // reemplazar por la casilla propia cuando exista
 
 document.querySelectorAll('[data-marca]').forEach((el) => { el.innerHTML = MARCA.base + ' <span style="display:inline-block;letter-spacing:0;background:var(--naranja);color:var(--verde);padding:2px 12px;border-radius:999px;margin-left:2px">' + MARCA.sufijo + '</span>'; });
@@ -273,8 +302,8 @@ const FORMAS = [
   '<span class="pildora" style="right:24px;top:40px;width:84px;height:12px;background:var(--verde)"></span><span class="dot rebota" style="right:52px;top:18px;width:26px;height:26px;background:var(--lima)"></span>'
 ];
 document.getElementById('pilares').innerHTML = PILARES.map((p, i) => `
-<article style="position:relative;overflow:hidden;background:#fff;border-radius:32px;padding:clamp(26px,3.5vw,40px);box-shadow:0 8px 30px rgba(13,61,53,.07)">
-<div aria-hidden="true">${FORMAS[i]}</div>
+<article class="card-pilar rv" style="transition-delay:${i % 2 * .12}s;position:relative;overflow:hidden;background:#fff;border-radius:32px;padding:clamp(26px,3.5vw,40px);box-shadow:0 8px 30px rgba(13,61,53,.07)">
+<div class="formas" aria-hidden="true">${FORMAS[i]}</div>
 <span style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:${p.c};color:var(--verde);font-weight:800;font-size:20px">${p.n}</span>
 <h3 style="margin-top:16px;font-size:clamp(28px,2.8vw,36px);line-height:1.05;letter-spacing:-.03em">${p.nombre}</h3>
 <p style="margin:4px 0 0;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--naranja-txt)">${p.tec}</p>
@@ -282,11 +311,32 @@ document.getElementById('pilares').innerHTML = PILARES.map((p, i) => `
 <div role="list">${p.svcs.map(([t, d, k]) => `<div class="svc" role="listitem"><b>${t}</b><span class="pill ${k === 'f' ? 'pill-f' : 'pill-m'}">${k === 'f' ? 'Precio fijo' : 'A medida'}</span><span class="d">${d}</span><a class="q" href="#contacto" data-svc="${esc(t)}">Lo quiero ›</a></div>`).join('')}</div>
 </article>`).join('');
 
+// segunda franja (frases)
+const frases = ['Hecho para emprendedores', 'Elige solo lo que necesitas', 'Sin paquetes cerrados', 'Con la mirada de MOTUS', 'Tu marca, coherente de punta a punta'];
+const v2 = frases.map((t) => `<span style="display:inline-flex;align-items:center;gap:20px;padding-right:20px;white-space:nowrap">${t}<span style="display:inline-block;width:22px;height:10px;border-radius:999px;background:var(--verde)"></span></span>`).join('');
+document.getElementById('franja2').innerHTML = v2 + v2 + v2;
 // franja en movimiento
 const items = PILARES.flatMap((p) => p.svcs.map(([t]) => t));
 const unaVuelta = items.map((t, i) => `<span style="display:inline-flex;align-items:center;gap:22px;padding-right:22px;white-space:nowrap">${t}<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${i % 2 ? 'var(--naranja)' : 'var(--lima)'}"></span></span>`).join('');
 document.getElementById('franja').innerHTML = unaVuelta + unaVuelta;
 
+// palabra rotativa del titular
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce) {
+  const pals = ['idea', 'marca', 'tienda', 'proyecto'], rota = document.getElementById('rota'); let k = 0;
+  setInterval(() => { k = (k + 1) % pals.length; rota.innerHTML = '<span class="palabra">' + pals[k] + '</span>'; }, 2200);
+}
+// aparición al hacer scroll
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 }) : null;
+document.querySelectorAll('.rv').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
+// profundidad (parallax) de formas decorativas
+const par = [...document.querySelectorAll('[data-par]')];
+if (!reduce && par.length) {
+  const base = par.map((el) => el.style.transform || '');
+  let tick = false;
+  const mover = () => { par.forEach((el, i) => { const r = el.getBoundingClientRect(); const d = (r.top + r.height / 2 - innerHeight / 2) * Number(el.dataset.par); el.style.transform = 'translateY(' + d.toFixed(1) + 'px) ' + base[i]; }); tick = false; };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(mover); } }, { passive: true }); mover();
+}
 // contacto
 const sel = document.getElementById('cServ');
 PILARES.forEach((p) => { const g = document.createElement('optgroup'); g.label = p.n + '. ' + p.nombre + ' (' + p.tec + ')'; p.svcs.forEach(([t]) => { const o = document.createElement('option'); o.textContent = t; g.appendChild(o); }); sel.appendChild(g); });
@@ -311,21 +361,21 @@ const Q = [
 ];
 const qf = document.getElementById('qForm'), qr = document.getElementById('qRes');
 qf.innerHTML = Q.map(([, t], i) => `<fieldset style="margin:0;padding:16px 0;border:0;border-bottom:1px solid var(--linea);min-width:0"><legend style="float:left;width:100%;padding:0;margin:0 0 10px;font-weight:700;color:var(--verde)"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;background:var(--lima-claro);font-size:13px;margin-right:10px">${i + 1}</span>${t}</legend><div style="clear:both;display:flex;flex-wrap:wrap;gap:8px">${[[2, 'Sí'], [1, 'En parte'], [0, 'No']].map(([v, l]) => `<label class="opt"><input type="radio" name="q${i}" value="${v}"><span>${l}</span></label>`).join('')}</div></fieldset>`).join('')
-  + '<p id="qErr" role="alert" style="margin:14px 0 0;color:#A33A2B;font-weight:700"></p><button type="submit" class="btn btn-v" style="margin-top:12px">Ver mi resultado</button>';
-qf.addEventListener('change', () => { document.getElementById('qErr').textContent = ''; });
+  + '<div aria-hidden="true" style="margin-top:16px;height:8px;border-radius:999px;background:#F3EDE6;overflow:hidden"><div id="qProg" class="barra-fill" style="height:100%;width:0;background:var(--naranja);border-radius:999px"></div></div><p id="qProgTxt" style="margin:6px 0 0;font-size:13px;font-weight:700;color:var(--texto-2)">0 de 8 respondidas</p><p id="qErr" role="alert" style="margin:14px 0 0;color:#A33A2B;font-weight:700"></p><button type="submit" class="btn btn-v" style="margin-top:12px">Ver mi resultado</button>';
+qf.addEventListener('change', () => { document.getElementById('qErr').textContent = ''; const n = qf.querySelectorAll('input:checked').length; document.getElementById('qProg').style.width = (n / 8 * 100) + '%'; document.getElementById('qProgTxt').textContent = n + ' de 8 respondidas'; });
 qf.addEventListener('submit', (e) => {
   e.preventDefault();
   const sets = [...qf.querySelectorAll('fieldset')], miss = sets.findIndex((f) => !f.querySelector('input:checked'));
   if (miss >= 0) { document.getElementById('qErr').textContent = 'Te falta responder la afirmación ' + (miss + 1) + '.'; sets[miss].querySelector('input').focus(); return; }
   const sc = [0, 0, 0, 0]; sets.forEach((f, i) => { sc[Q[i][0]] += Number(f.querySelector('input:checked').value); });
   const min = Math.min(...sc), weak = sc.map((s, i) => s === min ? i : -1).filter((i) => i >= 0), ok = min >= 4;
-  const tit = ok ? '¡Tu marca tiene buenas bases!' : 'Tu próximo paso: ' + weak.map((i) => PILARES[i].nombre).join(' y ') + '.';
+  const tit = ok ? '¡Tu marca tiene buenas bases!' : 'Tu próximo paso: ' + (() => { const n = weak.map((i) => PILARES[i].nombre); return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n[0]; })() + '.';
   const txt = ok ? 'Las cuatro áreas están en marcha. Una sesión de claridad puede ayudarte a ordenar el siguiente salto.' : 'Te recomendamos empezar por: ' + weak.map((i) => PILARES[i].svcs.filter(([, , k]) => k === 'f').slice(0, 2).map(([t]) => t).join(' o ')).join('; ') + '.';
   qr.innerHTML = `<p class="eyebrow n" style="margin-bottom:12px">Tu resultado</p><h3 style="font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.025em;margin-bottom:12px">${tit}</h3><p style="margin:0 0 22px;color:var(--texto-2)">${txt}</p>`
-    + '<ul style="margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">' + PILARES.map((p, i) => `<li><div style="display:flex;justify-content:space-between;font-weight:700;color:var(--verde);margin-bottom:6px"><span>${p.nombre}</span><span>${sc[i]}/4</span></div><div style="height:12px;border-radius:999px;background:#F3EDE6;overflow:hidden"><div style="height:100%;width:${Math.max(6, sc[i] * 25)}%;border-radius:999px;background:${sc[i] >= 4 ? 'var(--lima)' : 'var(--naranja)'}"></div></div></li>`).join('') + '</ul>'
+    + '<ul style="margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">' + PILARES.map((p, i) => `<li><div style="display:flex;justify-content:space-between;font-weight:700;color:var(--verde);margin-bottom:6px"><span>${p.nombre}</span><span>${sc[i]}/4</span></div><div style="height:12px;border-radius:999px;background:#F3EDE6;overflow:hidden"><div class="barra-fill" data-w="${Math.max(6, sc[i] * 25)}" style="height:100%;width:0;border-radius:999px;background:${sc[i] >= 4 ? 'var(--lima)' : 'var(--naranja)'}"></div></div></li>`).join('') + '</ul>'
     + '<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#contacto" class="btn btn-n">Quiero ayuda con esto</a><button type="button" id="qAgain" class="btn btn-b">Volver a responder</button></div>';
-  qf.hidden = true; qr.hidden = false; qr.focus();
-  document.getElementById('qAgain').addEventListener('click', () => { qf.reset(); qr.hidden = true; qf.hidden = false; qf.querySelector('input').focus(); });
+  qf.hidden = true; qr.hidden = false; qr.focus(); requestAnimationFrame(() => requestAnimationFrame(() => qr.querySelectorAll('[data-w]').forEach((b) => { b.style.width = b.dataset.w + '%'; })));
+  document.getElementById('qAgain').addEventListener('click', () => { qf.reset(); qf.dispatchEvent(new Event('change')); qr.hidden = true; qf.hidden = false; qf.querySelector('input').focus(); });
 });
 </script>
 </body>
