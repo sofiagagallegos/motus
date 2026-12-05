@@ -68,6 +68,8 @@ label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-
 .marquee-r{display:flex;width:max-content;animation:cinta-r 38s linear infinite}
 @keyframes sello{to{transform:rotate(360deg)}}
 .sello{animation:sello 16s linear infinite}
+@keyframes palabra-in{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.palabra{display:inline-block;animation:palabra-in .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .late{animation:late 2.4s ease-in-out infinite}
 html.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -90,7 +92,7 @@ html.js .rv.in{opacity:1;transform:none}
 .chk:has(input:checked){box-shadow:inset 0 0 0 2px var(--naranja)}
 .chk input:focus-visible~.chk-c{outline:3px solid var(--verde);outline-offset:2px}
 @media (max-width:880px){.pv-grid{grid-template-columns:1fr!important}.pv-grid aside{position:static!important}}
-@media (prefers-reduced-motion:reduce){.despega,.flota,.gira,.rebota,.marquee,.marquee-r,.sello,.late{animation:none}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}[data-par]{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.despega,.flota,.gira,.rebota,.marquee,.marquee-r,.sello,.late,.palabra{animation:none}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}[data-par]{transform:none!important}}
 @media (max-width:880px){.hero-grid{grid-template-columns:1fr!important}.hero-art{min-height:380px!important}}
 @media (max-width:600px){.quien{grid-template-columns:1fr!important}.quien>div:first-child{width:140px!important;height:140px!important}}
 </style>
@@ -120,7 +122,7 @@ html.js .rv.in{opacity:1;transform:none}
 <div class="hero-grid" style="display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:center;background:var(--durazno);border-radius:40px;overflow:hidden;position:relative">
 <div style="padding:clamp(32px,5vw,68px);display:flex;flex-direction:column;gap:22px;position:relative;z-index:2">
 <p class="eyebrow" style="margin:0;align-self:flex-start">Para emprendedores y pymes</p>
-<h1 style="font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.05em">Dale forma a tu marca. <span style="color:var(--naranja-txt)">Dale rumbo a lo que sigue.</span></h1>
+<h1 style="font-size:clamp(44px,5.6vw,76px);line-height:.98;letter-spacing:-.05em" aria-label="Tu idea, lista para despegar.">Tu <span id="rota" aria-hidden="true" style="display:inline-block;white-space:nowrap;color:var(--naranja-txt)"><span class="palabra">idea,</span></span><br><span aria-hidden="true">lista para</span> <span style="position:relative;white-space:nowrap"><span style="position:relative;z-index:1" aria-hidden="true">despegar.</span><span aria-hidden="true" style="position:absolute;left:-2%;right:-2%;bottom:.04em;height:.32em;background:var(--naranja);border-radius:999px;z-index:0"></span></span></h1>
 <p class="lead" style="margin:0;max-width:520px;color:var(--texto)">Tu negocio tiene algo propio. Hagamos que se note. Te ayudamos a contar lo que hacés, llegar a tus clientes y hacer que comprarte sea más fácil. Lo llevamos a tu marca, tus contenidos y tu web.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <a href="#servicios" class="btn btn-v">Ver servicios <span class="fl" aria-hidden="true">→</span></a>
@@ -385,6 +387,11 @@ const unaVuelta = items.map((t, i) => `<span style="display:inline-flex;align-it
 document.getElementById('franja').innerHTML = unaVuelta + unaVuelta;
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// palabra rotativa del titular
+if (!reduce) {
+  const pals = ['idea,', 'marca,', 'identidad,', 'tienda,'], rota = document.getElementById('rota'); let k = 0;
+  setInterval(() => { k = (k + 1) % pals.length; rota.innerHTML = '<span class="palabra">' + pals[k] + '</span>'; }, 2200);
+}
 // aparición al hacer scroll
 const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 }) : null;
 document.querySelectorAll('.rv').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
