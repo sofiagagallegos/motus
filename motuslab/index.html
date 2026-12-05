@@ -81,6 +81,15 @@ html.js .rv.in{opacity:1;transform:none}
 .svc a.q{transition:transform .25s}.svc:hover a.q{transform:translateX(4px)}
 .btn .fl{display:inline-block;transition:transform .25s}.btn:hover .fl{transform:translateX(5px)}
 .barra-fill{transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.chk{position:relative;display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:22px;padding:18px 20px;cursor:pointer;font-weight:600;color:var(--verde);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .25s,transform .25s}
+.chk:hover{transform:translateY(-2px)}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk-c{flex:0 0 28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px #D9CFC3;display:flex;align-items:center;justify-content:center;transition:background .25s,box-shadow .25s,transform .25s}
+.chk input:checked~.chk-c{background:var(--naranja);box-shadow:none;transform:scale(1.08)}
+.chk input:checked~.chk-c::after{content:"";width:8px;height:14px;border:solid var(--verde);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.chk:has(input:checked){box-shadow:inset 0 0 0 2px var(--naranja)}
+.chk input:focus-visible~.chk-c{outline:3px solid var(--verde);outline-offset:2px}
+@media (max-width:880px){.pv-grid{grid-template-columns:1fr!important}.pv-grid aside{position:static!important}}
 @media (prefers-reduced-motion:reduce){.despega,.flota,.gira,.rebota,.marquee,.marquee-r,.sello,.late{animation:none}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}[data-par]{transform:none!important}}
 @media (max-width:880px){.hero-grid{grid-template-columns:1fr!important}.hero-art{min-height:380px!important}}
 @media (max-width:600px){.quien{grid-template-columns:1fr!important}.quien>div:first-child{width:140px!important;height:140px!important}}
@@ -96,8 +105,9 @@ html.js .rv.in{opacity:1;transform:none}
 </a>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;font-size:15px;font-weight:700">
 <a href="#servicios" style="text-decoration:none">Servicios</a>
+<a href="#que-es" style="text-decoration:none">¿Qué es?</a>
+<a href="#para-vos" style="text-decoration:none">¿Es para vos?</a>
 <a href="#test" style="text-decoration:none">Test gratis</a>
-<a href="#quien" style="text-decoration:none">Quién está detrás</a>
 <a href="#contacto" class="btn btn-n" style="min-height:44px;padding:10px 20px">Hablemos</a>
 </div>
 </nav>
@@ -116,7 +126,6 @@ html.js .rv.in{opacity:1;transform:none}
 <a href="#servicios" class="btn btn-v">Ver servicios <span class="fl" aria-hidden="true">→</span></a>
 <a href="#test" class="btn btn-b">Hacé el test gratis</a>
 </div>
-<p style="margin:0;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--texto-2)"><img src="../assets/motus-logo.png" alt="" style="height:12px;width:auto">Parte de <a href="../" style="color:var(--texto-2)">MOTUS Group</a></p>
 </div>
 <div class="hero-art" aria-hidden="true" style="position:relative;min-height:520px;height:100%">
 <span class="dot gira" style="right:-90px;top:-90px;width:320px;height:320px;background:conic-gradient(from 0deg,var(--naranja) 0 25%,#FF9A66 0 50%,var(--naranja) 0 75%,#FF9A66 0)"></span>
@@ -171,7 +180,48 @@ html.js .rv.in{opacity:1;transform:none}
 <p style="margin:4px 0 0">Ya tenés clientes y una forma de trabajar. Si querés profesionalizar tu comunicación o abrir una nueva etapa, podemos ayudarte a actualizar tu marca, mejorar tu presencia digital o preparar el lanzamiento de una nueva línea.</p>
 </div>
 </div>
-<p style="margin:0;color:var(--texto-2)">MotusLab es parte de <a href="../" style="font-weight:800">MOTUS Group</a>, consultora de estrategia, marca y comunicación. Desde MotusLab aplicamos esa experiencia a las necesidades concretas de emprendedores y pymes.</p>
+<p style="margin:0;color:var(--texto-2)">¿No sabés en cuál estás? <a href="#para-vos" style="font-weight:800">Marcá lo que te pasa</a> y te armamos un combo.</p>
+</div>
+</div>
+</section>
+
+<!-- QUE ES -->
+<section id="que-es" style="padding:56px 0 104px">
+<div class="wrap">
+<div class="rv" style="position:relative;overflow:hidden;background:var(--verde);color:#fff;border-radius:40px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 64px;align-items:center">
+<span class="dot gira" aria-hidden="true" style="right:-80px;bottom:-80px;width:220px;height:220px;background:conic-gradient(var(--naranja) 0 25%,#FF9A66 0 50%,var(--naranja) 0 75%,#FF9A66 0);opacity:.9"></span>
+<div style="position:relative">
+<p class="eyebrow">¿Qué es MotusLab?</p>
+<h2 style="color:#fff">Un laboratorio para marcas que quieren arrancar o crecer.</h2>
+<p class="lead" style="margin:18px 0 0;color:#D3DED6">MotusLab nace de MOTUS Group, una consultora de estrategia, marca y comunicación que acompaña a empresas a alinear lo que son, lo que hacen y lo que comunican. Tomamos esa misma mirada y la bajamos a tierra para emprendedores y pymes: servicios concretos, con alcances claros, que podés contratar de a uno.</p>
+</div>
+<ul style="position:relative;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+<li style="background:rgba(255,255,255,.08);border-radius:22px;padding:20px 22px"><b style="display:block;color:var(--lima);font-size:19px">Lab, de laboratorio</b><span style="color:#D3DED6">Probamos, ajustamos y lanzamos con vos, paso a paso.</span></li>
+<li style="background:rgba(255,255,255,.08);border-radius:22px;padding:20px 22px"><b style="display:block;color:var(--naranja);font-size:19px">A la carta</b><span style="color:#D3DED6">Sin paquetes cerrados ni procesos eternos: arrancás por lo que más te urge.</span></li>
+<li style="background:rgba(255,255,255,.08);border-radius:22px;padding:20px 22px"><b style="display:block;color:#fff;font-size:19px">Con mirada estratégica</b><span style="color:#D3DED6">Cada pieza piensa en tu marca completa, no solo en lo que se ve.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- PARA VOS -->
+<section id="para-vos" style="padding:104px 0;background:var(--durazno);position:relative;overflow:hidden">
+<span class="dot" data-par="-0.12" aria-hidden="true" style="left:-60px;top:80px;width:160px;height:160px;background:var(--lima)"></span>
+<div class="wrap" style="position:relative">
+<div class="rv" style="max-width:780px;margin-bottom:40px">
+<p class="eyebrow n">¿Es para vos?</p>
+<h2>Si te pasa alguna de estas, estás para MotusLab.</h2>
+<p class="lead" style="margin:16px 0 0">Marcá las que te suenan y te armamos un combo de servicios en el momento.</p>
+</div>
+<div class="pv-grid" style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start">
+<div id="checklist" class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"></div>
+<aside class="rv" style="transition-delay:.12s;position:sticky;top:96px;background:#fff;border-radius:30px;padding:clamp(22px,3vw,32px);box-shadow:0 14px 40px rgba(13,61,53,.12)" aria-live="polite">
+<p style="margin:0 0 6px;font-size:14px;font-weight:800;color:var(--naranja-txt)" id="ckCount">0 de 10 marcadas</p>
+<h3 id="ckTitle" style="font-size:clamp(24px,2.4vw,30px);line-height:1.1;letter-spacing:-.025em">Marcá las que te pasan.</h3>
+<div aria-hidden="true" style="margin:16px 0;height:12px;border-radius:999px;background:#F3EDE6;overflow:hidden"><div id="ckBar" class="barra-fill" style="height:100%;width:0;background:var(--naranja);border-radius:999px"></div></div>
+<ul id="ckCombo" style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px"></ul>
+<a href="#contacto" id="ckCta" class="btn btn-v" style="display:none">Quiero este combo <span class="fl" aria-hidden="true">→</span></a>
+</aside>
 </div>
 </div>
 </section>
@@ -239,7 +289,7 @@ html.js .rv.in{opacity:1;transform:none}
 <div>
 <p class="eyebrow">Quién está detrás</p>
 <p style="margin:0 0 12px;font-size:clamp(20px,2vw,24px);line-height:1.45;font-weight:600;color:var(--verde)">Soy Sofía Gallegos. Desde 2016 acompaño a emprendedores a crear marcas que nacen de su historia y se sostienen en el tiempo.</p>
-<p style="margin:0;color:var(--texto-2)">Hoy lo hago desde <span data-marca-txt></span>, parte de MOTUS Group, con su respaldo y su mirada estratégica.</p>
+<p style="margin:0;color:var(--texto-2)">En <span data-marca-txt></span> junto esa experiencia con la mirada estratégica de MOTUS, para que tu marca arranque bien parada y crezca con coherencia.</p>
 </div>
 </div>
 </section>
@@ -253,14 +303,13 @@ html.js .rv.in{opacity:1;transform:none}
 <p class="eyebrow" style="background:#fff">Escribinos</p>
 <h2>Contanos qué querés lograr con tu negocio.</h2>
 <p class="lead" style="margin:18px 0 0;color:var(--verde)">Podés escribirnos por un servicio puntual o contarnos qué querés mejorar. A partir de eso, podemos definir un primer paso y enviarte una propuesta sin compromiso.</p>
-<p style="margin:16px 0 0;font-size:13px;font-weight:500;color:var(--verde)">MotusLab · Parte de MOTUS Group</p>
 <p style="margin:24px 0 0;font-weight:700;color:var(--verde)" id="mailTxt"></p>
 </div>
 <form id="cForm" class="rv" style="transition-delay:.12s;background:#fff;border-radius:30px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 40px rgba(13,61,53,.15)">
 <label class="f">Tu nombre<input name="nombre" required></label>
 <label class="f">Tu negocio o emprendimiento<input name="emprendimiento"></label>
 <label class="f">¿Qué servicio te interesa?<select name="servicio" id="cServ"><option>Todavía no lo sé</option></select></label>
-<label class="f">Contanos un poco más<textarea name="mensaje" rows="4"></textarea></label>
+<label class="f">Contanos un poco más<textarea name="mensaje" rows="4" id="cMsg"></textarea></label>
 <button type="submit" class="btn btn-v" style="align-self:flex-start">Enviar</button>
 </form>
 </div>
@@ -327,7 +376,7 @@ document.getElementById('pilares').innerHTML = PILARES.map((p, i) => `
 </article>`).join('');
 
 // segunda franja (frases)
-const frases = ['Para emprendedores y pymes', 'Elegí solo lo que necesitás', 'Sin paquetes cerrados', 'Parte de MOTUS Group', 'Tu marca, coherente de punta a punta'];
+const frases = ['Para emprendedores y pymes', 'Elegí solo lo que necesitás', 'Sin paquetes cerrados', 'De la idea a la primera venta', 'Tu marca, coherente de punta a punta'];
 const v2 = frases.map((t) => `<span style="display:inline-flex;align-items:center;gap:20px;padding-right:20px;white-space:nowrap">${t}<span style="display:inline-block;width:22px;height:10px;border-radius:999px;background:var(--verde)"></span></span>`).join('');
 document.getElementById('franja2').innerHTML = v2 + v2 + v2;
 // franja en movimiento
@@ -347,10 +396,40 @@ if (!reduce && par.length) {
   const mover = () => { par.forEach((el, i) => { const r = el.getBoundingClientRect(); const d = (r.top + r.height / 2 - innerHeight / 2) * Number(el.dataset.par); el.style.transform = 'translateY(' + d.toFixed(1) + 'px) ' + base[i]; }); tick = false; };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(mover); } }, { passive: true }); mover();
 }
+// checklist «¿Es para vos?»
+const CK = [
+  ['Tengo una idea y no sé por dónde arrancar.', 'Sesión de claridad 1:1'],
+  ['Necesito un logo y una identidad que se vean profesionales.', 'Identidad visual'],
+  ['Mi marca se ve distinta en cada lugar donde aparece.', 'Manual de marca'],
+  ['No sé cómo contar qué hago ni por qué me tendrían que elegir.', 'Relato de marca'],
+  ['Subo contenido cuando me acuerdo, sin un plan.', 'Estrategia y calendario de contenidos'],
+  ['No tengo tiempo para encargarme de las redes.', 'Gestión mensual de redes'],
+  ['Quiero vender online y no sé si arrancar por Tiendanube o Mercado Libre.', 'Tienda en Tiendanube'],
+  ['Necesito una web simple para que me encuentren.', 'Landing page'],
+  ['Voy a lanzar algo nuevo y quiero hacerlo bien.', 'Plan de lanzamiento'],
+  ['Vendo, pero no sé si mi negocio es sostenible.', 'Mentoría mensual']
+];
+const ckBox = document.getElementById('checklist');
+ckBox.innerHTML = CK.map(([t], i) => `<label class="chk"><input type="checkbox" id="ck${i}" value="${i}"><span class="chk-c" aria-hidden="true"></span><span>${t}</span></label>`).join('');
+const ckUpd = () => {
+  const on = [...ckBox.querySelectorAll('input:checked')].map((c) => CK[Number(c.value)][1]);
+  const svcs = [...new Set(on)];
+  document.getElementById('ckCount').textContent = on.length + ' de ' + CK.length + ' marcadas';
+  document.getElementById('ckBar').style.width = (on.length / CK.length * 100) + '%';
+  document.getElementById('ckTitle').textContent = on.length === 0 ? 'Marcá las que te pasan.' : on.length < 3 ? 'Ya tenés por dónde arrancar.' : '¡Estás para MotusLab! Este es tu combo.';
+  document.getElementById('ckCombo').innerHTML = svcs.map((s) => `<li style="display:flex;align-items:center;gap:10px;font-weight:700;color:var(--verde)"><span style="flex:0 0 12px;height:12px;border-radius:50%;background:var(--naranja)"></span>${esc(s)}</li>`).join('');
+  document.getElementById('ckCta').style.display = on.length ? 'inline-flex' : 'none';
+  ckBox.dataset.combo = svcs.join(', ');
+};
+ckBox.addEventListener('change', ckUpd);
+document.getElementById('ckCta').addEventListener('click', () => {
+  sel.value = 'Combo personalizado';
+  document.getElementById('cMsg').value = 'Me interesa este combo: ' + ckBox.dataset.combo + '.';
+});
 // contacto
 const sel = document.getElementById('cServ');
 PILARES.forEach((p) => { const g = document.createElement('optgroup'); g.label = p.n + '. ' + p.nombre + ' (' + p.tec + ')'; p.svcs.forEach(([t]) => { const o = document.createElement('option'); o.textContent = t; g.appendChild(o); }); sel.appendChild(g); });
-['Pack Arranque', 'Pack Lanzamiento'].forEach((t) => { const o = document.createElement('option'); o.textContent = t; sel.appendChild(o); });
+['Pack Arranque', 'Pack Lanzamiento', 'Combo personalizado'].forEach((t) => { const o = document.createElement('option'); o.textContent = t; sel.appendChild(o); });
 document.addEventListener('click', (e) => { const a = e.target.closest('a[data-svc]'); if (a) sel.value = a.dataset.svc; });
 document.getElementById('cForm').addEventListener('submit', (e) => {
   e.preventDefault(); const f = e.currentTarget, v = (n) => (f.elements[n].value || '').trim();
@@ -376,11 +455,11 @@ qf.addEventListener('change', () => { document.getElementById('qErr').textConten
 qf.addEventListener('submit', (e) => {
   e.preventDefault();
   const sets = [...qf.querySelectorAll('fieldset')], miss = sets.findIndex((f) => !f.querySelector('input:checked'));
-  if (miss >= 0) { document.getElementById('qErr').textContent = 'Te falta responder la afirmación ' + (miss + 1) + '.'; sets[miss].querySelector('input').focus(); return; }
+  if (miss >= 0) { document.getElementById('qErr').textContent = 'Te faltó responder la afirmación ' + (miss + 1) + '.'; sets[miss].querySelector('input').focus(); return; }
   const sc = [0, 0, 0, 0]; sets.forEach((f, i) => { sc[Q[i][0]] += Number(f.querySelector('input:checked').value); });
   const min = Math.min(...sc), weak = sc.map((s, i) => s === min ? i : -1).filter((i) => i >= 0), ok = min >= 4;
   const tit = ok ? '¡Tu marca tiene buenas bases!' : 'Tu próximo paso: ' + (() => { const n = weak.map((i) => PILARES[i].nombre); return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n[0]; })() + '.';
-  const txt = ok ? 'Las cuatro áreas están en marcha. Una sesión de claridad puede ayudarte a ordenar el siguiente salto.' : 'Te recomendamos empezar por: ' + weak.map((i) => PILARES[i].svcs.filter(([, , k]) => k === 'f').slice(0, 2).map(([t]) => t).join(' o ')).join('; ') + '.';
+  const txt = ok ? 'Las cuatro áreas están en marcha. Una sesión de claridad te puede ayudar a ordenar el próximo salto.' : 'Te recomendamos arrancar por: ' + weak.map((i) => PILARES[i].svcs.filter(([, , k]) => k === 'f').slice(0, 2).map(([t]) => t).join(' o ')).join('; ') + '.';
   qr.innerHTML = `<p class="eyebrow n" style="margin-bottom:12px">Tu resultado</p><h3 style="font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.025em;margin-bottom:12px">${tit}</h3><p style="margin:0 0 22px;color:var(--texto-2)">${txt}</p>`
     + '<ul style="margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">' + PILARES.map((p, i) => `<li><div style="display:flex;justify-content:space-between;font-weight:700;color:var(--verde);margin-bottom:6px"><span>${p.nombre}</span><span>${sc[i]}/4</span></div><div style="height:12px;border-radius:999px;background:#F3EDE6;overflow:hidden"><div class="barra-fill" data-w="${Math.max(6, sc[i] * 25)}" style="height:100%;width:0;border-radius:999px;background:${sc[i] >= 4 ? 'var(--lima)' : 'var(--naranja)'}"></div></div></li>`).join('') + '</ul>'
     + '<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#contacto" class="btn btn-n">Quiero ayuda con esto</a><button type="button" id="qAgain" class="btn btn-b">Volver a responder</button></div>';
