@@ -83,15 +83,14 @@ html.js .rv.in{opacity:1;transform:none}
 .svc a.q{transition:transform .25s}.svc:hover a.q{transform:translateX(4px)}
 .btn .fl{display:inline-block;transition:transform .25s}.btn:hover .fl{transform:translateX(5px)}
 .barra-fill{transition:width 1s cubic-bezier(.2,.7,.2,1)}
-.chk{position:relative;display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:22px;padding:18px 20px;cursor:pointer;font-weight:600;color:var(--verde);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .25s,transform .25s}
-.chk:hover{transform:translateY(-2px)}
-.chk input{position:absolute;opacity:0;width:1px;height:1px}
-.chk-c{flex:0 0 28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px #D9CFC3;display:flex;align-items:center;justify-content:center;transition:background .25s,box-shadow .25s,transform .25s}
-.chk input:checked~.chk-c{background:var(--naranja);box-shadow:none;transform:scale(1.08)}
-.chk input:checked~.chk-c::after{content:"";width:8px;height:14px;border:solid var(--verde);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
-.chk:has(input:checked){box-shadow:inset 0 0 0 2px var(--naranja)}
-.chk input:focus-visible~.chk-c{outline:3px solid var(--verde);outline-offset:2px}
-@media (max-width:880px){.pv-grid{grid-template-columns:1fr!important}.pv-grid aside{position:static!important}}
+.req{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:13px 16px;font-weight:700;color:var(--verde);box-shadow:0 4px 14px rgba(13,61,53,.06)}
+.req-c{flex:0 0 26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px #D9CFC3;display:flex;align-items:center;justify-content:center;transition:background .35s var(--d),box-shadow .35s var(--d),transform .35s var(--d)}
+.req-c::after{content:"";width:7px;height:12px;border:solid var(--verde);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg) scale(0);transition:transform .3s calc(var(--d) + .15s) cubic-bezier(.3,1.6,.5,1)}
+.reqs.on .req-c{background:var(--naranja);box-shadow:none;transform:scale(1.08)}
+.reqs.on .req-c::after{transform:translateY(-2px) rotate(45deg) scale(1)}
+html.js .req-fin{opacity:0;transform:translateY(12px);transition:opacity .6s 1.6s,transform .6s 1.6s}
+html.js .reqs.on~.req-fin{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.req-c,.req-c::after{transition:none!important}html.js .req-fin{opacity:1;transform:none;transition:none}}
 @media (prefers-reduced-motion:reduce){.despega,.flota,.gira,.rebota,.marquee,.marquee-r,.sello,.late,.palabra{animation:none}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}[data-par]{transform:none!important}}
 @media (max-width:880px){.hero-grid{grid-template-columns:1fr!important}.hero-art{min-height:380px!important}}
 @media (max-width:600px){.quien{grid-template-columns:1fr!important}.quien>div:first-child{width:140px!important;height:140px!important}}
@@ -108,7 +107,6 @@ html.js .rv.in{opacity:1;transform:none}
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;font-size:15px;font-weight:700">
 <a href="#servicios" style="text-decoration:none">Servicios</a>
 <a href="#que-es" style="text-decoration:none">¿Qué es?</a>
-<a href="#para-vos" style="text-decoration:none">¿Es para vos?</a>
 <a href="#test" style="text-decoration:none">Test gratis</a>
 <a href="#contacto" class="btn btn-n" style="min-height:44px;padding:10px 20px">Hablemos</a>
 </div>
@@ -160,29 +158,17 @@ html.js .rv.in{opacity:1;transform:none}
 </div>
 
 <!-- HOLA -->
-<section style="padding:104px 0 48px;position:relative">
-<span class="dot" data-par="-0.2" aria-hidden="true" style="right:4%;top:40px;width:40px;height:40px;background:var(--naranja)"></span><span class="pildora" data-par="0.15" aria-hidden="true" style="left:3%;bottom:0;width:90px;height:30px;background:var(--lima);transform:rotate(-20deg)"></span>
+<section id="emprender" style="padding:104px 0 56px;position:relative">
+<span class="dot" data-par="-0.2" aria-hidden="true" style="right:4%;top:40px;width:40px;height:40px;background:var(--naranja)"></span><span class="pildora" data-par="0.15" aria-hidden="true" style="left:3%;bottom:20px;width:90px;height:30px;background:var(--lima);transform:rotate(-20deg)"></span>
 <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px 72px;align-items:center">
 <div class="rv">
-<p class="eyebrow n">El próximo paso</p>
+<p class="eyebrow n">Emprender es esto</p>
 <h2>Emprender son mil decisiones a la vez.</h2>
-</div>
-<div class="rv" style="transition-delay:.12s">
-<div style="display:grid;gap:18px;margin-bottom:22px">
-<div>
-<h3>Quiero armar mi marca</h3>
-<p style="margin:4px 0 0">Si no sabés por dónde empezar, <a href="#contacto">contanos tu idea</a> y te ayudamos a decidir qué hacer primero. Si ya sabés qué necesitás, podés <a href="#servicios">elegir el servicio</a> y avanzar con eso.</p>
+<p class="lead" style="margin:18px 0 0">Arrancar un emprendimiento o llevar tu pyme al siguiente nivel requiere todo esto, casi siempre a las corridas y sin nadie al lado.</p>
 </div>
 <div>
-<h3>Ya emprendí y quiero profesionalizar mi marca</h3>
-<p style="margin:4px 0 0">Tu negocio ya está en marcha. Te ayudamos a ordenar cómo te presentás, qué comunicás y dónde vendés para que tu marca esté a la altura de lo que hacés.</p>
-</div>
-<div>
-<h3>Tengo una pyme y quiero dar el próximo paso</h3>
-<p style="margin:4px 0 0">Ya tenés clientes y una forma de trabajar. Si querés profesionalizar tu comunicación o abrir una nueva etapa, podemos ayudarte a actualizar tu marca, mejorar tu presencia digital o preparar el lanzamiento de una nueva línea.</p>
-</div>
-</div>
-<p style="margin:0;color:var(--texto-2)">¿No sabés en cuál estás? <a href="#para-vos" style="font-weight:800">Marcá lo que te pasa</a> y te armamos un combo.</p>
+<ul id="reqs" class="reqs" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px"><li class="req" style="--d:0.00s"><span class="req-c" aria-hidden="true"></span>Saber por dónde empezar</li><li class="req" style="--d:0.12s"><span class="req-c" aria-hidden="true"></span>Un nombre que funcione</li><li class="req" style="--d:0.24s"><span class="req-c" aria-hidden="true"></span>Un logo y una identidad propia</li><li class="req" style="--d:0.36s"><span class="req-c" aria-hidden="true"></span>Una historia que te diferencie</li><li class="req" style="--d:0.48s"><span class="req-c" aria-hidden="true"></span>Redes con un plan</li><li class="req" style="--d:0.60s"><span class="req-c" aria-hidden="true"></span>Contenido que venda</li><li class="req" style="--d:0.72s"><span class="req-c" aria-hidden="true"></span>Una web donde te encuentren</li><li class="req" style="--d:0.84s"><span class="req-c" aria-hidden="true"></span>Una tienda online lista para vender</li><li class="req" style="--d:0.96s"><span class="req-c" aria-hidden="true"></span>Packaging que enamore</li><li class="req" style="--d:1.08s"><span class="req-c" aria-hidden="true"></span>Fotos que muestren lo que hacés</li><li class="req" style="--d:1.20s"><span class="req-c" aria-hidden="true"></span>Precios que sostengan el negocio</li><li class="req" style="--d:1.32s"><span class="req-c" aria-hidden="true"></span>Un lanzamiento bien pensado</li></ul>
+<p class="req-fin" style="margin:18px 0 0;font-size:18px;font-weight:700;color:var(--verde)">…y que todo, además, se vea como una misma marca. <a href="#que-es" style="color:var(--naranja-txt);white-space:nowrap">Ahí entramos nosotros ↓</a></p>
 </div>
 </div>
 </section>
@@ -190,40 +176,26 @@ html.js .rv.in{opacity:1;transform:none}
 <!-- QUE ES -->
 <section id="que-es" style="padding:56px 0 104px">
 <div class="wrap">
-<div class="rv" style="position:relative;overflow:hidden;background:var(--verde);color:#fff;border-radius:40px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 64px;align-items:center">
-<span class="dot gira" aria-hidden="true" style="right:-80px;bottom:-80px;width:220px;height:220px;background:conic-gradient(var(--naranja) 0 25%,#FF9A66 0 50%,var(--naranja) 0 75%,#FF9A66 0);opacity:.9"></span>
-<div style="position:relative">
+<div class="rv" style="position:relative;overflow:hidden;background:var(--verde);color:#fff;border-radius:40px;padding:clamp(30px,5vw,64px)">
+<span class="dot gira" aria-hidden="true" style="right:-80px;top:-80px;width:220px;height:220px;background:conic-gradient(var(--naranja) 0 25%,#FF9A66 0 50%,var(--naranja) 0 75%,#FF9A66 0);opacity:.9"></span>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 64px;align-items:center">
+<div>
 <p class="eyebrow">¿Qué es MotusLab?</p>
-<h2 style="color:#fff">Un laboratorio para marcas que quieren arrancar o crecer.</h2>
-<p class="lead" style="margin:18px 0 0;color:#D3DED6">MotusLab nace de MOTUS Group, una consultora de estrategia, marca y comunicación que acompaña a empresas a alinear lo que son, lo que hacen y lo que comunican. Tomamos esa misma mirada y la bajamos a tierra para emprendedores y pymes: servicios concretos, con alcances claros, que podés contratar de a uno.</p>
+<h2 style="color:#fff">Acá entramos nosotros: lo resolvemos con vos.</h2>
+<p class="lead" style="margin:18px 0 0;color:#D3DED6">MotusLab es un laboratorio de marca para emprendedores y pequeñas empresas. Nace de MOTUS Group, una consultora de estrategia, marca y comunicación, y baja esa misma mirada a servicios concretos, con alcances claros, que podés contratar de a uno o combinar.</p>
 </div>
-<ul style="position:relative;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
 <li style="background:rgba(255,255,255,.08);border-radius:22px;padding:20px 22px"><b style="display:block;color:var(--lima);font-size:19px">Lab, de laboratorio</b><span style="color:#D3DED6">Probamos, ajustamos y lanzamos con vos, paso a paso.</span></li>
 <li style="background:rgba(255,255,255,.08);border-radius:22px;padding:20px 22px"><b style="display:block;color:var(--naranja);font-size:19px">A la carta</b><span style="color:#D3DED6">Sin paquetes cerrados ni procesos eternos: arrancás por lo que más te urge.</span></li>
 <li style="background:rgba(255,255,255,.08);border-radius:22px;padding:20px 22px"><b style="display:block;color:#fff;font-size:19px">Con mirada estratégica</b><span style="color:#D3DED6">Cada pieza piensa en tu marca completa, no solo en lo que se ve.</span></li>
 </ul>
 </div>
+<p style="position:relative;margin:44px 0 16px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lima)">Te acompañamos en la etapa en la que estés</p>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
+<div style="background:#fff;color:var(--texto);border-radius:24px;padding:24px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--lima);align-items:center;justify-content:center;font-weight:800;color:var(--verde)">1</span><h3 style="margin:12px 0 6px;font-size:21px;letter-spacing:-.02em">Estoy arrancando</h3><p style="margin:0;color:var(--texto-2)">Tenés la idea y querés armar tu marca. Te ayudamos a decidir qué hacer primero y a salir con todo.</p></div>
+<div style="background:#fff;color:var(--texto);border-radius:24px;padding:24px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--naranja);align-items:center;justify-content:center;font-weight:800;color:var(--verde)">2</span><h3 style="margin:12px 0 6px;font-size:21px;letter-spacing:-.02em">Ya emprendí</h3><p style="margin:0;color:var(--texto-2)">Tu negocio está en marcha. Ordenamos cómo te presentás, qué comunicás y dónde vendés, para que tu marca esté a la altura.</p></div>
+<div style="background:#fff;color:var(--texto);border-radius:24px;padding:24px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--durazno);align-items:center;justify-content:center;font-weight:800;color:var(--verde)">3</span><h3 style="margin:12px 0 6px;font-size:21px;letter-spacing:-.02em">Tengo una pyme</h3><p style="margin:0;color:var(--texto-2)">Ya tenés clientes. Actualizamos tu marca, mejoramos tu presencia digital o preparamos el lanzamiento de una nueva línea.</p></div>
 </div>
-</section>
-
-<!-- PARA VOS -->
-<section id="para-vos" style="padding:104px 0;background:var(--durazno);position:relative;overflow:hidden">
-<span class="dot" data-par="-0.12" aria-hidden="true" style="left:-60px;top:80px;width:160px;height:160px;background:var(--lima)"></span>
-<div class="wrap" style="position:relative">
-<div class="rv" style="max-width:780px;margin-bottom:40px">
-<p class="eyebrow n">¿Es para vos?</p>
-<h2>Si te pasa alguna de estas, estás para MotusLab.</h2>
-<p class="lead" style="margin:16px 0 0">Marcá las que te suenan y te armamos un combo de servicios en el momento.</p>
-</div>
-<div class="pv-grid" style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start">
-<div id="checklist" class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"></div>
-<aside class="rv" style="transition-delay:.12s;position:sticky;top:96px;background:#fff;border-radius:30px;padding:clamp(22px,3vw,32px);box-shadow:0 14px 40px rgba(13,61,53,.12)" aria-live="polite">
-<p style="margin:0 0 6px;font-size:14px;font-weight:800;color:var(--naranja-txt)" id="ckCount">0 de 10 marcadas</p>
-<h3 id="ckTitle" style="font-size:clamp(24px,2.4vw,30px);line-height:1.1;letter-spacing:-.025em">Marcá las que te pasan.</h3>
-<div aria-hidden="true" style="margin:16px 0;height:12px;border-radius:999px;background:#F3EDE6;overflow:hidden"><div id="ckBar" class="barra-fill" style="height:100%;width:0;background:var(--naranja);border-radius:999px"></div></div>
-<ul id="ckCombo" style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px"></ul>
-<a href="#contacto" id="ckCta" class="btn btn-v" style="display:none">Quiero este combo <span class="fl" aria-hidden="true">→</span></a>
-</aside>
 </div>
 </div>
 </section>
@@ -290,7 +262,7 @@ html.js .rv.in{opacity:1;transform:none}
 </div>
 <div>
 <p class="eyebrow">Quién está detrás</p>
-<p style="margin:0 0 12px;font-size:clamp(20px,2vw,24px);line-height:1.45;font-weight:600;color:var(--verde)">Soy Sofía Gallegos. Desde 2016 acompaño a emprendedores a crear marcas que nacen de su historia y se sostienen en el tiempo.</p>
+<p style="margin:0 0 12px;font-size:clamp(20px,2vw,24px);line-height:1.45;font-weight:600;color:var(--verde)">Soy Sofía Gallegos. Desde 2016 acompaño a emprendedores y pequeñas empresas a crear marcas que nacen de su historia y se sostienen en el tiempo.</p>
 <p style="margin:0;color:var(--texto-2)">En <span data-marca-txt></span> junto esa experiencia con la mirada estratégica de MOTUS, para que tu marca arranque bien parada y crezca con coherencia.</p>
 </div>
 </div>
@@ -403,40 +375,14 @@ if (!reduce && par.length) {
   const mover = () => { par.forEach((el, i) => { const r = el.getBoundingClientRect(); const d = (r.top + r.height / 2 - innerHeight / 2) * Number(el.dataset.par); el.style.transform = 'translateY(' + d.toFixed(1) + 'px) ' + base[i]; }); tick = false; };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(mover); } }, { passive: true }); mover();
 }
-// checklist «¿Es para vos?»
-const CK = [
-  ['Tengo una idea y no sé por dónde arrancar.', 'Sesión de claridad 1:1'],
-  ['Necesito un logo y una identidad que se vean profesionales.', 'Identidad visual'],
-  ['Mi marca se ve distinta en cada lugar donde aparece.', 'Manual de marca'],
-  ['No sé cómo contar qué hago ni por qué me tendrían que elegir.', 'Relato de marca'],
-  ['Subo contenido cuando me acuerdo, sin un plan.', 'Estrategia y calendario de contenidos'],
-  ['No tengo tiempo para encargarme de las redes.', 'Gestión mensual de redes'],
-  ['Quiero vender online y no sé si arrancar por Tiendanube o Mercado Libre.', 'Tienda en Tiendanube'],
-  ['Necesito una web simple para que me encuentren.', 'Landing page'],
-  ['Voy a lanzar algo nuevo y quiero hacerlo bien.', 'Plan de lanzamiento'],
-  ['Vendo, pero no sé si mi negocio es sostenible.', 'Mentoría mensual']
-];
-const ckBox = document.getElementById('checklist');
-ckBox.innerHTML = CK.map(([t], i) => `<label class="chk"><input type="checkbox" id="ck${i}" value="${i}"><span class="chk-c" aria-hidden="true"></span><span>${t}</span></label>`).join('');
-const ckUpd = () => {
-  const on = [...ckBox.querySelectorAll('input:checked')].map((c) => CK[Number(c.value)][1]);
-  const svcs = [...new Set(on)];
-  document.getElementById('ckCount').textContent = on.length + ' de ' + CK.length + ' marcadas';
-  document.getElementById('ckBar').style.width = (on.length / CK.length * 100) + '%';
-  document.getElementById('ckTitle').textContent = on.length === 0 ? 'Marcá las que te pasan.' : on.length < 3 ? 'Ya tenés por dónde arrancar.' : '¡Estás para MotusLab! Este es tu combo.';
-  document.getElementById('ckCombo').innerHTML = svcs.map((s) => `<li style="display:flex;align-items:center;gap:10px;font-weight:700;color:var(--verde)"><span style="flex:0 0 12px;height:12px;border-radius:50%;background:var(--naranja)"></span>${esc(s)}</li>`).join('');
-  document.getElementById('ckCta').style.display = on.length ? 'inline-flex' : 'none';
-  ckBox.dataset.combo = svcs.join(', ');
-};
-ckBox.addEventListener('change', ckUpd);
-document.getElementById('ckCta').addEventListener('click', () => {
-  sel.value = 'Combo personalizado';
-  document.getElementById('cMsg').value = 'Me interesa este combo: ' + ckBox.dataset.combo + '.';
-});
+// checklist animado de «Emprender son mil decisiones»
+const reqs = document.getElementById('reqs');
+const ioR = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { reqs.classList.add('on'); ioR.disconnect(); } }), { threshold: 0.35 }) : null;
+ioR ? ioR.observe(reqs) : reqs.classList.add('on');
 // contacto
 const sel = document.getElementById('cServ');
 PILARES.forEach((p) => { const g = document.createElement('optgroup'); g.label = p.n + '. ' + p.nombre + ' (' + p.tec + ')'; p.svcs.forEach(([t]) => { const o = document.createElement('option'); o.textContent = t; g.appendChild(o); }); sel.appendChild(g); });
-['Pack Arranque', 'Pack Lanzamiento', 'Combo personalizado'].forEach((t) => { const o = document.createElement('option'); o.textContent = t; sel.appendChild(o); });
+['Pack Arranque', 'Pack Lanzamiento'].forEach((t) => { const o = document.createElement('option'); o.textContent = t; sel.appendChild(o); });
 document.addEventListener('click', (e) => { const a = e.target.closest('a[data-svc]'); if (a) sel.value = a.dataset.svc; });
 document.getElementById('cForm').addEventListener('submit', (e) => {
   e.preventDefault(); const f = e.currentTarget, v = (n) => (f.elements[n].value || '').trim();
