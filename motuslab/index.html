@@ -124,6 +124,25 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 .form-help{display:block;font-size:13px;font-weight:500;color:var(--texto-2);line-height:1.4}
 @media(max-width:760px){.offer-group{grid-template-columns:1fr}.offer-item:first-child{border-top:1px solid var(--linea);padding-top:12px}}
 @media(max-width:500px){.service-section{padding-bottom:74px}.offer-item{grid-template-columns:1fr;justify-items:start;gap:3px}.offer-notes{grid-template-columns:1fr}.offer-process{display:grid;gap:4px}.offer-process span+span::before{content:none}}
+
+.offer-modules{display:grid;gap:8px;min-width:0}
+.offer-details{min-width:0;border-radius:12px;background:#fff;border:1px solid var(--linea)}
+.offer-details[open]{background:var(--off,#FFFBF6);border-color:var(--verde)}
+.offer-details summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 12px;min-height:52px;border-radius:11px;color:var(--verde)}
+.offer-details summary::-webkit-details-marker{display:none}
+.offer-details summary:hover{background:var(--lima-claro)}
+.offer-details summary:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.offer-summary-text{display:grid;gap:3px;line-height:1.4}
+.offer-summary-text strong{font-size:15px}
+.offer-summary-text>span{font-size:13px;color:var(--texto-2)}
+.offer-toggle{height:27px;width:27px;display:grid;place-items:center;border-radius:50%;font-size:20px;font-weight:800;line-height:1;background:var(--lima-claro)}
+.offer-toggle::before{content:"+"}
+.offer-details[open] .offer-toggle::before{content:"−"}
+.offer-details .offer-list{padding:0 12px 12px}
+.offer-details .offer-item:first-child{border-top:1px solid var(--linea);padding-top:12px}
+.offer-details .offer-item h4{font-size:15px}
+.offer-details .offer-item p b{color:var(--verde)}
+@media(max-width:500px){.offer-details .offer-item{gap:8px}.offer-details summary{padding:10px}.offer-details .offer-list{padding:0 10px 10px}}
 </style>
 </head>
 <body>
@@ -227,28 +246,74 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 <!-- SERVICIOS -->
 <section id="servicios" class="service-section" aria-labelledby="servicios-titulo">
   <div class="wrap">
-    <div class="service-heading"><p class="eyebrow">Servicios</p><h2 id="servicios-titulo">Elegí un primer paso.</h2><p class="lead">Mirá qué incluye cada servicio y elegí el que te sirve hoy. Podés empezar por uno solo.</p></div>
+    <div class="service-heading"><p class="eyebrow">Servicios</p><h2 id="servicios-titulo">Elegí un primer paso.</h2><p class="lead">No tenés que contratar todo junto. Abrí la opción que te interesa para ver qué recibís y consultá solo por lo que necesitás hoy.</p></div>
     <div class="offer-groups">
       <article id="flash" class="offer-group offer-group--flash" aria-labelledby="ruta-flash">
-        <div><p class="route-badge">01 · Empezá rápido</p><h3 id="ruta-flash">MotusLab Flash</h3><p class="offer-group-intro">Una entrega puntual, sin reunión ni asesoría obligatoria.</p></div>
-        <ul class="offer-list"><li class="offer-item"><div><h4>Kit Flash de Redes</h4><p>10 ideas de posteos con ganchos y llamados a la acción, más 5 plantillas editables en Canva. Adaptamos el kit a tu marca; vos publicás.</p></div><a class="route-cta" href="#contacto" data-svc="Kit Flash de Redes" aria-label="Elegir Kit Flash de Redes">Elegir <span aria-hidden="true">↗</span></a></li></ul>
+        <div><p class="route-badge">01 · Empezá rápido</p><h3 id="ruta-flash">MotusLab Flash</h3><p class="offer-group-intro">Entregas puntuales. Nos pasás un brief corto, sin reunión ni asesoría obligatoria.</p></div>
+        <div class="offer-modules">
+          <details class="offer-details">
+            <summary><span class="offer-summary-text"><strong>Plantillas y un plan rápido</strong><span>Plantillas para tu marca o un kit con ideas para publicar.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <ul class="offer-list">
+              <li class="offer-item"><div><h4>Plantillas Canva para tu marca</h4><p><b>Te llevás:</b> Bases editables con tus colores y tipografías, listas para que pongas tus fotos y textos. No incluye un calendario ni publicaciones redactadas.</p></div><a class="route-cta" href="#contacto" data-svc="Plantillas Canva para tu marca" aria-label="Consultar por Plantillas Canva para tu marca">Consultar <span aria-hidden="true">↗</span></a></li>
+              <li class="offer-item"><div><h4>Kit Flash de Redes</h4><p><b>Te llevás:</b> 5 plantillas Canva adaptadas a tu marca, 10 ideas de posteos y una guía de ganchos, textos y llamados a la acción. Vos terminás los textos y publicás.</p></div><a class="route-cta" href="#contacto" data-svc="Kit Flash de Redes" aria-label="Consultar por Kit Flash de Redes">Consultar <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </details>
+          <details class="offer-details">
+            <summary><span class="offer-summary-text"><strong>Contenido para un lanzamiento o evento</strong><span>Textos y diseños listos para publicar en una fecha puntual.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <ul class="offer-list">
+              <li class="offer-item"><div><p><b>Te llevás:</b> Un paquete puntual de publicaciones (por ejemplo, 10), con textos finales, diseños y un orden sugerido. Vos publicás; no incluye gestión mensual.</p></div><a class="route-cta" href="#contacto" data-svc="Contenido para un lanzamiento o evento" aria-label="Consultar por Contenido para un lanzamiento o evento">Consultar <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </details>
+        </div>
       </article>
       <article id="estrategia" class="offer-group offer-group--estrategia" aria-labelledby="ruta-estrategia">
-        <div><p class="route-badge">02 · Marca y comunicación</p><h3 id="ruta-estrategia">Ordená tu marca</h3><p class="offer-group-intro">Elegí una sesión puntual o un proyecto más completo.</p></div>
-        <ul class="offer-list"><li class="offer-item"><div><h4>Sesión de claridad</h4><p>Revisamos qué te está frenando y te llevás tres próximos pasos para avanzar.</p></div><a class="route-cta" href="#contacto" data-svc="Sesión de claridad" aria-label="Elegir Sesión de claridad">Elegir <span aria-hidden="true">↗</span></a></li><li class="offer-item"><div><h4>Estrategia de marca e identidad verbal</h4><p>Definimos a quién le hablás, qué hace distinta a tu marca y cómo contarlo: propuesta de valor, relato, tono y mensajes clave.</p></div><a class="route-cta" href="#contacto" data-svc="Estrategia de marca e identidad verbal" aria-label="Elegir Estrategia de marca e identidad verbal">Elegir <span aria-hidden="true">↗</span></a></li><li class="offer-item"><div><h4>Estrategia de redes y contenidos</h4><p>Temas, formatos y calendario de 30 días, con ejemplos de textos y guiones. Producción o gestión, solo si querés sumarlas.</p></div><a class="route-cta" href="#contacto" data-svc="Estrategia de redes y contenidos" aria-label="Elegir Estrategia de redes y contenidos">Elegir <span aria-hidden="true">↗</span></a></li></ul>
+        <div><p class="route-badge">02 · Marca y comunicación</p><h3 id="ruta-estrategia">Ordená tu marca</h3><p class="offer-group-intro">Elegí solo lo que te falta. Podés resolver el nombre, la estrategia o lo visual en momentos distintos.</p></div>
+        <div class="offer-modules">
+          <details class="offer-details">
+            <summary><span class="offer-summary-text"><strong>Nombre, estrategia y diseño</strong><span>Naming, manual de marca, logo o identidad visual. Se pueden contratar por separado.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <ul class="offer-list">
+              <li class="offer-item"><div><h4>Sesión de claridad</h4><p><b>Te llevás:</b> Una sesión para definir por dónde empezar. Te llevás un resumen con tres prioridades concretas, sin contratar un plan más grande.</p></div><a class="route-cta" href="#contacto" data-svc="Sesión de claridad" aria-label="Consultar por Sesión de claridad">Consultar <span aria-hidden="true">↗</span></a></li>
+              <li class="offer-item"><div><h4>Nombre para tu marca</h4><p><b>Te llevás:</b> Opciones de nombre con el razonamiento detrás de cada una y una recomendación para elegir. No incluye registro de marca ni logo.</p></div><a class="route-cta" href="#contacto" data-svc="Nombre para tu marca" aria-label="Consultar por Nombre para tu marca">Consultar <span aria-hidden="true">↗</span></a></li>
+              <li class="offer-item"><div><h4>Estrategia de marca e identidad verbal</h4><p><b>Te llevás:</b> Un manual de marca conceptual y verbal: análisis de competidores, público, propuesta de valor, posicionamiento, relato, tono y mensajes clave. No incluye logo ni manual visual.</p></div><a class="route-cta" href="#contacto" data-svc="Estrategia de marca e identidad verbal" aria-label="Consultar por Estrategia de marca e identidad verbal">Consultar <span aria-hidden="true">↗</span></a></li>
+              <li class="offer-item"><div><h4>Logo o rediseño de logo</h4><p><b>Te llevás:</b> Un logo nuevo o un ajuste del existente, con versiones y archivos para uso digital e impresión. Podés pedir solo el logo, sin contratar estrategia ni identidad completa.</p></div><a class="route-cta" href="#contacto" data-svc="Logo o rediseño de logo" aria-label="Consultar por Logo o rediseño de logo">Consultar <span aria-hidden="true">↗</span></a></li>
+              <li class="offer-item"><div><h4>Identidad visual</h4><p><b>Te llevás:</b> Logo y sus versiones, paleta, tipografías y una guía visual para usarlos. Lo hacemos con profesionales aliados y podemos partir de la estrategia que ya tenés.</p></div><a class="route-cta" href="#contacto" data-svc="Identidad visual" aria-label="Consultar por Identidad visual">Consultar <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </details>
+          <details class="offer-details">
+            <summary><span class="offer-summary-text"><strong>Diagnóstico, plan o gestión de redes</strong><span>Una revisión, un plan para publicar por tu cuenta o acompañamiento mensual.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <ul class="offer-list">
+              <li class="offer-item"><div><h4>Diagnóstico de redes</h4><p><b>Te llevás:</b> Una revisión de tus perfiles, contenidos y métricas disponibles. Recibís un informe breve con ejemplos y mejoras ordenadas por prioridad. No incluye gestionar ni publicar.</p></div><a class="route-cta" href="#contacto" data-svc="Diagnóstico de redes" aria-label="Consultar por Diagnóstico de redes">Consultar <span aria-hidden="true">↗</span></a></li>
+              <li class="offer-item"><div><h4>Estrategia de redes y contenidos</h4><p><b>Te llevás:</b> Un plan de 30 días con temas, formatos, calendario y ejemplos de textos y guiones. Vos lo ejecutás; diseño y gestión no son obligatorios.</p></div><a class="route-cta" href="#contacto" data-svc="Estrategia de redes y contenidos" aria-label="Consultar por Estrategia de redes y contenidos">Consultar <span aria-hidden="true">↗</span></a></li>
+              <li class="offer-item"><div><h4>Gestión mensual de redes</h4><p><b>Te llevás:</b> Plan mensual, producción y publicación de contenido, más un resumen de resultados. Acordamos canales y frecuencia antes de empezar; la atención de mensajes se cotiza aparte si la necesitás.</p></div><a class="route-cta" href="#contacto" data-svc="Gestión mensual de redes" aria-label="Consultar por Gestión mensual de redes">Consultar <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </details>
+        </div>
       </article>
       <article id="pymes" class="offer-group offer-group--pymes" aria-labelledby="ruta-pymes">
-        <div><p class="route-badge">03 · Pymes en crecimiento</p><h3 id="ruta-pymes">Volvé a avanzar</h3><p class="offer-group-intro">Para negocios que ya venden y necesitan resolver un freno concreto.</p></div>
-        <ul class="offer-list"><li class="offer-item"><div><h4>Ordená tu venta digital</h4><p>Detectamos dónde se traba la compra y mejoramos un recorrido concreto, como pasar de Instagram a WhatsApp con un catálogo y respuestas claras.</p></div><a class="route-cta" href="#contacto" data-svc="Ordená tu venta digital" aria-label="Elegir Ordená tu venta digital">Elegir <span aria-hidden="true">↗</span></a></li><li class="offer-item"><div><h4>Que vender no dependa solo de vos</h4><p>Unificamos cómo presentar tu negocio y lo aplicamos a dos herramientas del equipo, como una presentación comercial y un guion de atención.</p></div><a class="route-cta" href="#contacto" data-svc="Que vender no dependa solo de vos" aria-label="Elegir Que vender no dependa solo de vos">Elegir <span aria-hidden="true">↗</span></a></li></ul>
+        <div><p class="route-badge">03 · Pymes en crecimiento</p><h3 id="ruta-pymes">Volvé a avanzar</h3><p class="offer-group-intro">Si ya vendés, elegí qué querés mejorar: el camino de compra o cómo vende tu equipo.</p></div>
+        <div class="offer-modules">
+          <details class="offer-details">
+            <summary><span class="offer-summary-text"><strong>Ordená tu venta digital</strong><span>Mejorá el camino entre la primera consulta y la compra.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <ul class="offer-list">
+              <li class="offer-item"><div><p><b>Te llevás:</b> Recibís un mapa de dónde se traba la venta y mejoras para un recorrido concreto. Por ejemplo, ordenar un catálogo y las respuestas de WhatsApp para quienes vienen de Instagram.</p></div><a class="route-cta" href="#contacto" data-svc="Ordená tu venta digital" aria-label="Consultar por Ordená tu venta digital">Consultar <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </details>
+          <details class="offer-details">
+            <summary><span class="offer-summary-text"><strong>Que vender no dependa solo de vos</strong><span>Dale al equipo herramientas para vender con un mensaje claro.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <ul class="offer-list">
+              <li class="offer-item"><div><p><b>Te llevás:</b> Definimos cómo presentar tu negocio y lo bajamos a dos herramientas concretas, como una presentación comercial y un guion de atención.</p></div><a class="route-cta" href="#contacto" data-svc="Que vender no dependa solo de vos" aria-label="Consultar por Que vender no dependa solo de vos">Consultar <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </details>
+        </div>
       </article>
     </div>
     <div class="offer-notes">
-      <p><strong>Descargables en preparación.</strong> Guías y plantillas para usar por tu cuenta, sin enviarnos información de tu marca.</p>
-      <p><strong>Diseño y web, si hace falta.</strong> Sumamos identidad visual, piezas, una web o tienda con profesionales aliados. También podemos trabajar con tu equipo de diseño. <a class="offer-inline" href="#contacto" data-svc="Diseño y web">Elegir diseño o web</a></p>
+      <p><strong>Descargables en preparación.</strong> Guías y plantillas genéricas para usar por tu cuenta, sin pasar un brief. No son lo mismo que las plantillas adaptadas a tu marca.</p>
+      <p><strong>¿Necesitás una web o tienda?</strong> Podemos trabajar con profesionales aliados, como proyecto independiente. <a class="offer-inline" href="#contacto" data-svc="Diseño y web">Consultar por web o tienda</a></p>
     </div>
     <div class="offer-process">
       <strong>¿Cómo arrancamos?</strong>
-      <span>Elegí un servicio</span><span>Completá una consulta corta</span><span>Te respondemos con disponibilidad y próximos pasos</span>
+      <span>Elegí lo que necesitás</span><span>Completá una consulta corta</span><span>Te respondemos con disponibilidad y alcance</span>
     </div>
   </div>
 </section>
@@ -303,7 +368,7 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 <label class="f">Tu nombre<input name="nombre" autocomplete="name" maxlength="100" required></label>
 <label class="f">Tu email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
 <label class="f">Tu negocio o emprendimiento<input name="emprendimiento" autocomplete="organization" maxlength="150"></label>
-<label class="f">¿Qué servicio te interesa?<select name="servicio" id="cServ"><option>Todavía no lo sé</option><optgroup label="MotusLab Flash"><option>Kit Flash de Redes</option></optgroup><optgroup label="Ordená tu marca"><option>Sesión de claridad</option><option>Estrategia de marca e identidad verbal</option><option>Estrategia de redes y contenidos</option></optgroup><optgroup label="Volvé a avanzar"><option>Ordená tu venta digital</option><option>Que vender no dependa solo de vos</option></optgroup><option>Diseño y web</option></select></label>
+<label class="f">¿Qué servicio te interesa?<select name="servicio" id="cServ"><option>Todavía no lo sé</option><optgroup label="MotusLab Flash"><option>Plantillas Canva para tu marca</option><option>Kit Flash de Redes</option><option>Contenido para un lanzamiento o evento</option></optgroup><optgroup label="Ordená tu marca"><option>Sesión de claridad</option><option>Nombre para tu marca</option><option>Estrategia de marca e identidad verbal</option><option>Logo o rediseño de logo</option><option>Identidad visual</option><option>Diagnóstico de redes</option><option>Estrategia de redes y contenidos</option><option>Gestión mensual de redes</option></optgroup><optgroup label="Volvé a avanzar"><option>Ordená tu venta digital</option><option>Que vender no dependa solo de vos</option></optgroup><option value="Diseño y web">Web, tienda u otro diseño</option></select></label>
 <label class="f">Contanos un poco más <span class="form-help" id="cMsgHelp" aria-live="polite">Contanos qué querés resolver. Si tenés una web o un perfil, podés compartir el link.</span><textarea name="mensaje" rows="4" id="cMsg" maxlength="3000" aria-label="Contanos un poco más" aria-describedby="cMsgHelp" required></textarea></label>
 <p style="margin:0;font-size:14px;color:var(--texto-2)">Usamos los datos que compartís para responderte. El formulario se envía mediante Google.</p>
 <button type="submit" class="btn btn-v" style="align-self:flex-start">Enviar consulta</button>
@@ -362,7 +427,7 @@ const ioR = 'IntersectionObserver' in window ? new IntersectionObserver((es) => 
 ioR ? ioR.observe(reqs) : reqs.classList.add('on');
 // contacto
 const sel = document.getElementById('cServ');
-const preguntas = {"Kit Flash de Redes":"Contanos qué vendés, a quién y qué querés comunicar. Si tenés un perfil o web, sumá el link.","Sesión de claridad":"Contanos qué decisión te cuesta tomar y qué probaste hasta ahora.","Estrategia de marca e identidad verbal":"Contanos qué ofrecés, a quién querés llegar y qué te cuesta explicar de tu marca.","Estrategia de redes y contenidos":"Pasá los links de tus redes, qué querés lograr y si vas a publicar vos o buscás delegarlo.","Ordená tu venta digital":"Contanos dónde llegan tus consultas, dónde se traba la venta y cómo compran hoy tus clientes.","Que vender no dependa solo de vos":"Contanos quién atiende o vende, qué termina dependiendo de vos y qué materiales usan hoy.","Diseño y web":"Contanos qué pieza o sitio necesitás, qué materiales ya tenés y, si hay una fecha importante, cuál es."};
+const preguntas = {"Plantillas Canva para tu marca":"Contanos qué formatos necesitás (posteos, historias u otros) y compartí tu logo, colores o referencias si ya los tenés.","Kit Flash de Redes":"Contanos qué vendés, a quién y qué querés comunicar. Si tenés un perfil o web, sumá el link.","Contenido para un lanzamiento o evento":"Contanos qué vas a lanzar, cuándo, en qué canales y cuántas publicaciones imaginás. Sumá links o materiales que ya tengas.","Sesión de claridad":"Contanos qué decisión te cuesta tomar y qué probaste hasta ahora.","Nombre para tu marca":"Contanos qué vas a ofrecer, para quién y qué nombres o estilos te gustan o querés evitar.","Estrategia de marca e identidad verbal":"Contanos qué ofrecés, a quién querés llegar y qué te cuesta explicar de tu marca.","Logo o rediseño de logo":"Pasá tu logo actual si existe y contanos qué querés cambiar o qué necesitás que transmita el nuevo.","Identidad visual":"Compartí tu estrategia o referencias si ya las tenés y contanos dónde vas a aplicar la identidad.","Diagnóstico de redes":"Pasá los links de tus perfiles y contanos qué querés que revisemos o mejoremos.","Estrategia de redes y contenidos":"Pasá los links de tus redes, qué querés lograr y cuánto tiempo o equipo tenés para producir y publicar.","Gestión mensual de redes":"Pasá los perfiles y contanos qué canales querés delegar, qué ritmo de publicación necesitás y si también buscás atención de mensajes.","Ordená tu venta digital":"Contanos dónde llegan tus consultas, dónde se traba la venta y cómo compran hoy tus clientes.","Que vender no dependa solo de vos":"Contanos quién atiende o vende, qué termina dependiendo de vos y qué materiales usan hoy.","Diseño y web":"Contanos si necesitás una web, una tienda u otra pieza, qué materiales ya tenés y si hay una fecha importante."};
 const ayuda = document.getElementById('cMsgHelp');
 const ayudaGeneral = "Contanos qué querés resolver. Si tenés una web o un perfil, podés compartir el link.";
 function refrescarConsulta() { ayuda.textContent = preguntas[sel.value] || ayudaGeneral; }
