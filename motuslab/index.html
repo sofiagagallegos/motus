@@ -280,15 +280,14 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 <p style="margin:24px 0 0;font-weight:700;color:var(--verde)" id="mailTxt"></p>
 </div>
 <form id="cForm" method="post" class="rv" style="transition-delay:.12s;background:#fff;border-radius:30px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 40px rgba(13,61,53,.15)">
-<input type="hidden" name="_subject" value="Nueva consulta · MotusLab">
-<input type="hidden" name="_template" value="table">
-<div hidden aria-hidden="true"><label>No completar<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="pagina" value="motuslab">
+<div hidden aria-hidden="true"><label>No completar<input name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
 <label class="f">Tu nombre<input name="nombre" autocomplete="name" maxlength="100" required></label>
 <label class="f">Tu email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
 <label class="f">Tu negocio o emprendimiento<input name="emprendimiento" autocomplete="organization" maxlength="150"></label>
 <label class="f">¿Qué servicio te interesa?<select name="servicio" id="cServ"><option>Todavía no lo sé</option></select></label>
 <label class="f">Contanos un poco más<textarea name="mensaje" rows="4" id="cMsg" maxlength="3000"></textarea></label>
-<p style="margin:0;font-size:14px;color:var(--texto-2)">Usamos tus datos para responder a esta consulta.</p>
+<p style="margin:0;font-size:14px;color:var(--texto-2)">Usamos los datos que compartís para responderte. El formulario se envía mediante Google.</p>
 <button type="submit" class="btn btn-v" style="align-self:flex-start">Enviar consulta</button>
 </form>
 </div>
@@ -392,11 +391,23 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[data-s
 document.getElementById('cForm').addEventListener('submit', (e) => {
   const f = e.currentTarget;
   // When an approved delivery service is attached, let the browser submit this form directly.
-  if (f.hasAttribute('action')) return;
+  if (f.hasAttribute('action')) {
+    const submit = f.querySelector('button[type="submit"]');
+    if (submit.disabled) { e.preventDefault(); return; }
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    return;
+  }
   e.preventDefault();
   const v = (n) => (f.elements[n].value || '').trim();
   const body = ['Nombre: ' + v('nombre'), 'Email: ' + v('email'), 'Emprendimiento: ' + v('emprendimiento'), 'Servicio: ' + v('servicio'), '', v('mensaje')].join('\n');
   location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(MARCA.nombre + ' · ' + v('servicio')) + '&body=' + encodeURIComponent(body);
+});
+
+window.addEventListener('pageshow', () => {
+  const submit = document.querySelector('#cForm button[type="submit"]');
+  submit.disabled = false;
+  submit.textContent = 'Enviar consulta';
 });
 
 // test gratuito
