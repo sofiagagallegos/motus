@@ -94,6 +94,29 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.despega,.flota,.gira,.rebota,.marquee,.marquee-r,.sello,.late,.palabra{animation:none}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}[data-par]{transform:none!important}}
 @media (max-width:880px){.hero-grid{grid-template-columns:1fr!important}.hero-art{min-height:380px!important}}
 @media (max-width:600px){.quien{grid-template-columns:1fr!important}.quien>div:first-child{width:140px!important;height:140px!important}}
+
+.service-section{padding:48px 0 104px}
+.service-heading{max-width:760px;margin:0 0 36px}
+.service-heading .lead{margin:16px 0 0}
+.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.route{border-radius:28px;padding:24px;background:#fff;box-shadow:0 8px 30px rgba(13,61,53,.07);border-top:7px solid var(--lima);scroll-margin-top:100px;min-width:0}
+.route--estrategia{border-top-color:var(--naranja)}
+.route--pymes{border-top-color:var(--verde)}
+.route-badge{font:500 12px/1.4 var(--mono);text-transform:uppercase;color:var(--verde);letter-spacing:.025em;margin:0 0 10px}
+.route h3,.route-support h3{font-size:clamp(25px,2.65vw,35px);line-height:1.08;letter-spacing:-.04em}
+.route-intro{font-size:15px;color:var(--texto-2);margin:12px 0 20px}
+.route-list{margin:0;padding:0;list-style:none}
+.route-list li{padding:17px 0 13px;border-top:1px solid var(--linea)}
+.route-list h4{font-size:18px;line-height:1.25;letter-spacing:-.02em;color:var(--verde);margin:6px 0}
+.route-list p{font-size:15px;color:var(--texto-2);margin:0}
+.route-type{display:inline-block;font-weight:800;font-size:11px;line-height:1.35;padding:4px 8px;color:var(--verde);border-radius:999px;background:var(--lima-claro)}
+.route--estrategia .route-type{background:var(--durazno)}
+.route-list a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:var(--naranja-txt);font-weight:800;text-underline-offset:3px}
+.route-list a:focus-visible,.route-support a:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.route-support{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;background:var(--durazno);border-radius:28px;padding:clamp(20px,4vw,38px);margin-top:24px}
+.route-support p:not(.eyebrow){font-size:15px;color:var(--texto-2);margin:10px 0 0;max-width:680px}
+@media(max-width:980px){.route-grid{grid-template-columns:1fr}.route-support{grid-template-columns:1fr;justify-items:start}}
+@media(max-width:600px){.service-section{padding-bottom:74px}.route{padding:20px}.route-grid{gap:16px}}
 </style>
 </head>
 <body>
@@ -121,10 +144,10 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 <div style="padding:clamp(32px,5vw,68px);display:flex;flex-direction:column;gap:22px;position:relative;z-index:2">
 <p class="eyebrow" style="margin:0;align-self:flex-start">Para emprendedores y pymes</p>
 <h1 style="font-size:clamp(44px,5.6vw,76px);line-height:.98;letter-spacing:-.05em" aria-label="Tu idea, lista para despegar.">Tu <span id="rota" aria-hidden="true" style="display:inline-block;white-space:nowrap;color:var(--naranja-txt)"><span class="palabra">idea,</span></span><br><span aria-hidden="true">lista para</span> <span style="position:relative;white-space:nowrap"><span style="position:relative;z-index:1" aria-hidden="true">despegar.</span><span aria-hidden="true" style="position:absolute;left:-2%;right:-2%;bottom:.04em;height:.32em;background:var(--naranja);border-radius:999px;z-index:0"></span></span></h1>
-<p class="lead" style="margin:0;max-width:520px;color:var(--texto)">Tu negocio tiene algo propio. Hagamos que se note. Te ayudamos a contar lo que hacés, llegar a tus clientes y hacer que comprarte sea más fácil. Lo llevamos a tu marca, tus contenidos y tu web.</p>
+<p class="lead" style="margin:0;max-width:520px;color:var(--texto)">No hace falta cambiar todo para avanzar. Resolvé algo puntual, ordená lo que tu marca comunica o mejorá cómo vendés. Empezá por lo que más te traba hoy.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <a href="#servicios" class="btn btn-v">Ver servicios <span class="fl" aria-hidden="true">→</span></a>
-<a href="#test" class="btn btn-b">Hacé el test gratis</a>
+<a href="#test" class="btn btn-b">No sé por dónde empezar</a>
 </div>
 </div>
 <div class="hero-art" aria-hidden="true" style="position:relative;min-height:520px;height:100%">
@@ -164,11 +187,11 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 <div class="rv">
 <p class="eyebrow n">Lo que nadie te cuenta</p>
 <h2>Emprender son mil decisiones a la vez.</h2>
-<p class="lead" style="margin:18px 0 0">Arrancar un emprendimiento o llevar tu pyme al siguiente nivel requiere todo esto, casi siempre a las corridas y sin nadie al lado.</p>
+<p class="lead" style="margin:18px 0 0">Cuando estás arrancando o querés que tu pyme siga creciendo, es fácil sentir que todo es urgente. No hace falta resolverlo todo junto.</p>
 </div>
 <div>
-<ul id="reqs" class="reqs" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px"><li class="req" style="--d:0.00s"><span class="req-c" aria-hidden="true"></span>Saber por dónde empezar</li><li class="req" style="--d:0.12s"><span class="req-c" aria-hidden="true"></span>Un nombre que funcione</li><li class="req" style="--d:0.24s"><span class="req-c" aria-hidden="true"></span>Un logo y una identidad propia</li><li class="req" style="--d:0.36s"><span class="req-c" aria-hidden="true"></span>Una historia que te diferencie</li><li class="req" style="--d:0.48s"><span class="req-c" aria-hidden="true"></span>Redes con un plan</li><li class="req" style="--d:0.60s"><span class="req-c" aria-hidden="true"></span>Contenido que venda</li><li class="req" style="--d:0.72s"><span class="req-c" aria-hidden="true"></span>Una web donde te encuentren</li><li class="req" style="--d:0.84s"><span class="req-c" aria-hidden="true"></span>Una tienda online lista para vender</li><li class="req" style="--d:0.96s"><span class="req-c" aria-hidden="true"></span>Packaging que enamore</li><li class="req" style="--d:1.08s"><span class="req-c" aria-hidden="true"></span>Fotos que muestren lo que hacés</li><li class="req" style="--d:1.20s"><span class="req-c" aria-hidden="true"></span>Precios que sostengan el negocio</li><li class="req" style="--d:1.32s"><span class="req-c" aria-hidden="true"></span>Un lanzamiento bien pensado</li></ul>
-<p class="req-fin" style="margin:18px 0 0;font-size:18px;font-weight:700;color:var(--verde)">…y que todo, además, se vea como una misma marca. <a href="#que-es" style="color:var(--naranja-txt);white-space:nowrap">Ahí entramos nosotros ↓</a></p>
+<ul id="reqs" class="reqs" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px"><li class="req" style="--d:0.00s"><span class="req-c" aria-hidden="true"></span>Saber por dónde empezar</li><li class="req" style="--d:0.12s"><span class="req-c" aria-hidden="true"></span>Explicar qué hace distinta a tu marca</li><li class="req" style="--d:0.24s"><span class="req-c" aria-hidden="true"></span>Tener algo para publicar</li><li class="req" style="--d:0.36s"><span class="req-c" aria-hidden="true"></span>Lanzar un producto</li><li class="req" style="--d:0.48s"><span class="req-c" aria-hidden="true"></span>Hacer más fácil la compra</li><li class="req" style="--d:0.60s"><span class="req-c" aria-hidden="true"></span>Que tu equipo venda sin depender de vos</li></ul>
+<p class="req-fin" style="margin:18px 0 0;font-size:18px;font-weight:700;color:var(--verde)">Elegí una prioridad. El resto puede venir después. <a href="#que-es" style="color:var(--naranja-txt);white-space:nowrap">Ahí entramos nosotros ↓</a></p>
 </div>
 </div>
 </section>
@@ -192,47 +215,49 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 </div>
 <p style="position:relative;margin:44px 0 16px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lima)">Te acompañamos en la etapa en la que estés</p>
 <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
-<div style="background:#fff;color:var(--texto);border-radius:24px;padding:24px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--lima);align-items:center;justify-content:center;font-weight:800;color:var(--verde)">1</span><h3 style="margin:12px 0 6px;font-size:21px;letter-spacing:-.02em">Estoy arrancando</h3><p style="margin:0;color:var(--texto-2)">Tenés la idea y querés armar tu marca. Te ayudamos a decidir qué hacer primero y a salir con todo.</p></div>
-<div style="background:#fff;color:var(--texto);border-radius:24px;padding:24px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--naranja);align-items:center;justify-content:center;font-weight:800;color:var(--verde)">2</span><h3 style="margin:12px 0 6px;font-size:21px;letter-spacing:-.02em">Ya emprendí</h3><p style="margin:0;color:var(--texto-2)">Tu negocio está en marcha. Ordenamos cómo te presentás, qué comunicás y dónde vendés, para que tu marca esté a la altura.</p></div>
-<div style="background:#fff;color:var(--texto);border-radius:24px;padding:24px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--durazno);align-items:center;justify-content:center;font-weight:800;color:var(--verde)">3</span><h3 style="margin:12px 0 6px;font-size:21px;letter-spacing:-.02em">Tengo una pyme</h3><p style="margin:0;color:var(--texto-2)">Ya tenés clientes. Actualizamos tu marca, mejoramos tu presencia digital o preparamos el lanzamiento de una nueva línea.</p></div>
+<div style="background:#fff;color:var(--texto);border-radius:24px;padding:24px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--lima);align-items:center;justify-content:center;font-weight:800;color:var(--verde)">1</span><h3 style="margin:12px 0 6px;font-size:21px;letter-spacing:-.02em">Estoy arrancando</h3><p style="margin:0;color:var(--texto-2)">Si necesitás avanzar ya con redes o un lanzamiento, podés arrancar con un recurso puntual. <a href="#flash">Ver MotusLab Flash</a>.</p></div>
+<div style="background:#fff;color:var(--texto);border-radius:24px;padding:24px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--naranja);align-items:center;justify-content:center;font-weight:800;color:var(--verde)">2</span><h3 style="margin:12px 0 6px;font-size:21px;letter-spacing:-.02em">Ya emprendí</h3><p style="margin:0;color:var(--texto-2)">Si publicás o vendés pero te cuesta explicar qué te hace distinto, podemos ordenar ese mensaje. <a href="#estrategia">Ver estrategia y contenido</a>.</p></div>
+<div style="background:#fff;color:var(--texto);border-radius:24px;padding:24px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--durazno);align-items:center;justify-content:center;font-weight:800;color:var(--verde)">3</span><h3 style="margin:12px 0 6px;font-size:21px;letter-spacing:-.02em">Tengo una pyme</h3><p style="margin:0;color:var(--texto-2)">Si el negocio ya vende, pero crecer sigue dependiendo de vos, revisamos dónde está el freno. <a href="#pymes">Ver soluciones para pymes</a>.</p></div>
 </div>
 </div>
 </div>
 </section>
 
 <!-- SERVICIOS -->
-<section id="servicios" style="padding:48px 0 104px">
-<div class="wrap">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:44px">
-<div class="rv" style="max-width:760px">
-<p class="eyebrow">Servicios a la carta</p>
-<h2>¿Qué necesitás resolver hoy?</h2>
-<p class="lead" style="margin:16px 0 0">Podés contratar un servicio puntual, como una identidad visual, un calendario de contenidos o una web. Si necesitás resolver varias cosas, podemos combinarlas.</p>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill pill-f">Precio fijo</span><span class="pill pill-m">A medida</span></div>
-</div>
-<div id="pilares" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:24px"></div>
-
-<!-- PACKS -->
-<div class="rv" style="margin-top:32px;position:relative;overflow:hidden;background:var(--naranja);border-radius:36px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;align-items:center">
-<span class="dot" data-par="0.1" aria-hidden="true" style="right:-50px;top:-50px;width:180px;height:180px;background:#FF9A66"></span>
-<div style="position:relative">
-<p class="eyebrow" style="background:#fff">¿Preferís un combo?</p>
-<h3 style="font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.03em">Packs para arrancar con todo.</h3>
-<p style="margin:12px 0 0;color:var(--verde);font-weight:500">Combinaciones para los momentos más comunes, con un precio mejor que por separado.</p>
-</div>
-<div style="position:relative;background:#fff;border-radius:26px;padding:26px">
-<h4 style="margin:0;font-size:26px;letter-spacing:-.02em;color:var(--verde)">Arranque</h4>
-<p style="margin:6px 0 14px;color:var(--texto-2)">Relato de marca + identidad visual + manual de marca.</p>
-<a href="#contacto" data-svc="Pack Arranque" style="font-weight:800;color:var(--naranja-txt);text-decoration:none">Lo quiero ›</a>
-</div>
-<div style="position:relative;background:var(--verde);color:#fff;border-radius:26px;padding:26px">
-<h4 style="margin:0;font-size:26px;letter-spacing:-.02em;color:#fff">Lanzamiento</h4>
-<p style="margin:6px 0 14px;color:#D3DED6">Pack Arranque + landing o tienda online + primer calendario de contenidos.</p>
-<a href="#contacto" data-svc="Pack Lanzamiento" style="font-weight:800;color:var(--lima);text-decoration:none">Lo quiero ›</a>
-</div>
-</div>
-</div>
+<section id="servicios" class="service-section" aria-labelledby="servicios-titulo">
+  <div class="wrap">
+    <div class="service-heading">
+      <p class="eyebrow">Servicios a la carta</p>
+      <h2 id="servicios-titulo">¿Qué necesitás resolver hoy?</h2>
+      <p class="lead">No tenés que hacerlo todo a la vez. Empezá por lo que más te traba hoy y sumá lo demás cuando tenga sentido para tu negocio.</p>
+    </div>
+    <div class="route-grid">
+      <article class="route route--flash" id="flash" aria-labelledby="ruta-flash">
+<p class="route-badge">01 · Rápido y puntual</p><h3 id="ruta-flash">MotusLab Flash</h3><p class="route-intro">Si ya sabés qué necesitás, elegí un recurso puntual. Sin reuniones ni asesoría obligatoria.</p>
+<ul class="route-list">
+<li><span class="route-type">A tu marca</span><h4>Kit Flash de Redes</h4><p>10 ideas de posteos para tu negocio, con ganchos y llamados a la acción, más 5 plantillas editables en Canva. Vos publicás.</p><a href="#contacto" data-svc="Kit Flash de Redes" aria-label="Consultar por el kit · Kit Flash de Redes">Consultar por el kit <span aria-hidden="true">↗</span></a></li>
+<li><span class="route-type">Descargable en preparación</span><h4>Kit para lanzar un producto</h4><p>Una guía de 7 días con ideas para posteos e historias y mensajes para anunciar tu lanzamiento por WhatsApp.</p><a href="#contacto" data-svc="Kit para lanzar un producto" aria-label="Consultar disponibilidad · Kit para lanzar un producto">Consultar disponibilidad <span aria-hidden="true">↗</span></a></li>
+<li><span class="route-type">Descargable en preparación</span><h4>Kit para vender por Instagram y WhatsApp</h4><p>Modelos para ordenar tu bio, tus destacados y las respuestas sobre precios, envíos y compras.</p><a href="#contacto" data-svc="Kit para vender por Instagram y WhatsApp" aria-label="Consultar disponibilidad · Kit para vender por Instagram y WhatsApp">Consultar disponibilidad <span aria-hidden="true">↗</span></a></li>
+</ul></article>
+<article class="route route--estrategia" id="estrategia" aria-labelledby="ruta-estrategia">
+<p class="route-badge">02 · Marca y contenido</p><h3 id="ruta-estrategia">Ordená tu marca</h3><p class="route-intro">Si no sabés por dónde empezar o tu marca ya no cuenta bien lo que hacés, trabajamos primero sobre eso.</p>
+<ul class="route-list">
+<li><span class="route-type">Primer paso</span><h4>Sesión de claridad</h4><p>Una sesión para revisar en qué punto estás, elegir qué resolver primero y llevarte un plan de acción.</p><a href="#contacto" data-svc="Sesión de claridad" aria-label="Consultar por la sesión · Sesión de claridad">Consultar por la sesión <span aria-hidden="true">↗</span></a></li>
+<li><span class="route-type">Servicio principal</span><h4>Estrategia de marca e identidad verbal</h4><p>Definimos qué hace distinta a tu marca, a quién le habla y cómo lo cuenta: posicionamiento, propuesta de valor, relato y tono de voz.</p><a href="#contacto" data-svc="Estrategia de marca e identidad verbal" aria-label="Consultar por estrategia · Estrategia de marca e identidad verbal">Consultar por estrategia <span aria-hidden="true">↗</span></a></li>
+<li><span class="route-type">Contratalo por separado</span><h4>Estrategia de redes y contenidos</h4><p>Definimos qué comunicar, en qué canales y con qué plan. Podés publicar vos o sumar producción y gestión a medida.</p><a href="#contacto" data-svc="Estrategia de redes y contenidos" aria-label="Consultar por redes · Estrategia de redes y contenidos">Consultar por redes <span aria-hidden="true">↗</span></a></li>
+</ul></article>
+<article class="route route--pymes" id="pymes" aria-labelledby="ruta-pymes">
+<p class="route-badge">03 · Pymes en crecimiento</p><h3 id="ruta-pymes">Destrabá el próximo paso</h3><p class="route-intro">Si ya vendés pero el crecimiento se frenó, trabajamos sobre lo que te hace perder tiempo o consultas hoy.</p>
+<ul class="route-list">
+<li><span class="route-type">A medida</span><h4>Ordená tu venta digital</h4><p>Revisamos dónde se traba la compra e implementamos una mejora concreta: por ejemplo, de Instagram a WhatsApp con oferta, catálogo y respuestas claras.</p><a href="#contacto" data-svc="Ordená tu venta digital" aria-label="Consultar por venta digital · Ordená tu venta digital">Consultar por venta digital <span aria-hidden="true">↗</span></a></li>
+<li><span class="route-type">A medida</span><h4>Que vender no dependa solo de vos</h4><p>Dejamos claro cómo presentar la marca y lo llevamos a dos herramientas que tu equipo ya usa, como la presentación comercial y el guion de atención.</p><a href="#contacto" data-svc="Que vender no dependa solo de vos" aria-label="Consultar por este proyecto · Que vender no dependa solo de vos">Consultar por este proyecto <span aria-hidden="true">↗</span></a></li>
+</ul></article>
+    </div>
+    <aside class="route-support" aria-labelledby="implementacion-titulo">
+      <div><p class="eyebrow">Solo si lo necesitás</p><h3 id="implementacion-titulo">¿También necesitás diseño o web?</h3><p>Si hace falta diseño, lo coordinamos con profesionales aliados. Podemos sumar identidad visual, packaging, piezas, web o tienda; también podemos trabajar con tu equipo. Si lo que ya tenés funciona, no hace falta rehacerlo.</p></div>
+      <a class="btn btn-n" href="#contacto" data-svc="Implementación creativa">Consultar por implementación</a>
+    </aside>
+  </div>
 </section>
 
 <!-- TEST -->
@@ -240,9 +265,9 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 <span class="dot gira" aria-hidden="true" style="left:-120px;bottom:-120px;width:300px;height:300px;background:conic-gradient(var(--lima) 0 25%,#DCEE7A 0 50%,var(--lima) 0 75%,#DCEE7A 0)"></span>
 <div class="wrap" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 72px;align-items:start">
 <div class="rv">
-<p class="eyebrow n">Gratis para tu marca</p>
-<h2>¿Tu marca está lista para vender?</h2>
-<p class="lead" style="margin:18px 0 0">Respondé ocho afirmaciones para ver qué está claro en tu marca y qué conviene trabajar primero.</p>
+<p class="eyebrow n">Si no sabés por dónde empezar</p>
+<h2>¿Qué conviene resolver primero?</h2>
+<p class="lead" style="margin:18px 0 0">Respondé ocho afirmaciones para encontrar un primer paso según tu marca, tus contenidos y cómo vendés.</p>
 <p style="margin:16px 0 0;font-size:14px;color:var(--texto-2)">Tus respuestas no se guardan ni se envían: ves el resultado en esta misma página.</p>
 </div>
 <div class="rv" style="transition-delay:.12s;background:#fff;border-radius:30px;padding:clamp(22px,4vw,40px);box-shadow:0 14px 40px rgba(13,61,53,.1)">
@@ -276,7 +301,7 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 <div class="rv">
 <p class="eyebrow" style="background:#fff">Escribinos</p>
 <h2>Contanos qué querés lograr con tu negocio.</h2>
-<p class="lead" style="margin:18px 0 0;color:var(--verde)">Podés escribirnos por un servicio puntual o contarnos qué querés mejorar. A partir de eso, podemos definir un primer paso y enviarte una propuesta sin compromiso.</p>
+<p class="lead" style="margin:18px 0 0;color:var(--verde)">Elegí el servicio que te interesa o contanos qué te está frenando. Podemos empezar por una sola cosa.</p>
 <p style="margin:24px 0 0;font-weight:700;color:var(--verde)" id="mailTxt"></p>
 </div>
 <form id="cForm" method="post" action="https://script.google.com/macros/s/AKfycbx5LznVNq-QGu1KAYTEtChugD-myVV-HjdyLmeUC6ghqdSfLZ9wXBN-ZkIL8CApRqx3RQ/exec" class="rv" style="transition-delay:.12s;background:#fff;border-radius:30px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 40px rgba(13,61,53,.15)">
@@ -285,7 +310,7 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 <label class="f">Tu nombre<input name="nombre" autocomplete="name" maxlength="100" required></label>
 <label class="f">Tu email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
 <label class="f">Tu negocio o emprendimiento<input name="emprendimiento" autocomplete="organization" maxlength="150"></label>
-<label class="f">¿Qué servicio te interesa?<select name="servicio" id="cServ"><option>Todavía no lo sé</option></select></label>
+<label class="f">¿Qué servicio te interesa?<select name="servicio" id="cServ"><option>Todavía no lo sé</option><optgroup label="MotusLab Flash"><option>Kit Flash de Redes</option><option>Kit para lanzar un producto</option><option>Kit para vender por Instagram y WhatsApp</option></optgroup><optgroup label="Ordená tu marca"><option>Sesión de claridad</option><option>Estrategia de marca e identidad verbal</option><option>Estrategia de redes y contenidos</option></optgroup><optgroup label="Destrabá el próximo paso"><option>Ordená tu venta digital</option><option>Que vender no dependa solo de vos</option></optgroup><optgroup label="Complementos"><option>Implementación creativa</option></optgroup></select></label>
 <label class="f">Contanos un poco más<textarea name="mensaje" rows="4" id="cMsg" maxlength="3000"></textarea></label>
 <p style="margin:0;font-size:14px;color:var(--texto-2)">Usamos los datos que compartís para responderte. El formulario se envía mediante Google.</p>
 <button type="submit" class="btn btn-v" style="align-self:flex-start">Enviar consulta</button>
@@ -311,54 +336,13 @@ document.querySelectorAll('[data-marca]').forEach((el) => { el.innerHTML = MARCA
 document.querySelectorAll('[data-marca-txt]').forEach((el) => { el.textContent = MARCA.nombre; });
 document.getElementById('mailTxt').textContent = MAIL;
 
-const PILARES = [
-  { n: 1, nombre: 'Identidad', tec: 'Branding', frase: 'Que tu marca se reconozca antes de leer su nombre.', c: 'var(--lima)', svcs: [
-    ['Relato de marca', 'Propuesta de valor, historia, tono de voz y bio para redes.', 'f'],
-    ['Identidad visual', 'Logo, variantes, paleta de colores y tipografías.', 'f'],
-    ['Manual de marca', 'La guía para usar tu identidad siempre igual.', 'f'],
-    ['Papelería y piezas', 'Tarjetas, firma de mail, presentación comercial.', 'f'],
-    ['Naming', 'El nombre de tu marca, con criterio y verificación.', 'm'],
-    ['Packaging y etiquetas', 'Envases y etiquetas que venden por sí solos.', 'm'],
-    ['Rediseño de marca', 'Actualizamos una identidad que ya no te representa.', 'm'] ] },
-  { n: 2, nombre: 'Presencia', tec: 'Redes y contenido', frase: 'Que publicar deje de ser una lucha de todos los días.', c: 'var(--naranja)', svcs: [
-    ['Auditoría de perfil', 'Revisamos tus redes y te damos mejoras concretas.', 'f'],
-    ['Estrategia y calendario de contenidos', 'Qué publicar, cuándo y para qué, durante un mes.', 'f'],
-    ['Kit de plantillas editables', 'Plantillas en Canva con tu identidad, listas para usar.', 'f'],
-    ['Textos para redes y web', 'Copys que suenan a tu marca y ayudan a vender.', 'f'],
-    ['Gestión mensual de redes', 'Contenido, diseño y publicación, mes a mes.', 'm'] ] },
-  { n: 3, nombre: 'Ventas', tec: 'Web y tienda online', frase: 'Que comprarte sea fácil, desde cualquier lugar.', c: 'var(--naranja)', svcs: [
-    ['Landing page', 'Una página clara para presentar y vender lo que hacés.', 'f'],
-    ['Publicaciones en Mercado Libre', 'Títulos, descripciones y guía de fotos que convierten.', 'f'],
-    ['Tienda en Tiendanube', 'Configuración, diseño y fichas de producto.', 'm'],
-    ['Sitio web completo', 'Un sitio de varias páginas para tu marca.', 'm'] ] },
-  { n: 4, nombre: 'Rumbo', tec: 'Estrategia y acompañamiento', frase: 'Que tu idea se convierta en un negocio que se sostenga.', c: 'var(--lima)', svcs: [
-    ['Sesión de claridad 1:1', 'Ordenamos tu idea y definimos los próximos pasos.', 'f'],
-    ['Plan de lanzamiento', 'Cómo, cuándo y dónde salir al mercado.', 'f'],
-    ['Mentoría mensual', 'Oferta, precios y crecimiento, con seguimiento.', 'f'] ] }
-];
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const FORMAS = [
-  '<span class="dot flota" style="right:28px;top:26px;width:54px;height:54px;background:var(--lima)"></span><span class="dot" style="right:70px;top:58px;width:26px;height:26px;background:var(--verde)"></span>',
-  '<span class="pildora rebota" style="--r:-25deg;right:22px;top:34px;width:96px;height:38px;background:var(--naranja)"></span><span class="dot" style="right:110px;top:22px;width:22px;height:22px;background:var(--lima)"></span>',
-  '<span class="dot" style="right:26px;top:26px;width:58px;height:58px;background:var(--naranja)"></span><span class="dot flota" style="right:24px;top:28px;width:22px;height:22px;background:#fff;box-shadow:0 0 0 4px var(--verde)"></span>',
-  '<span class="pildora" style="right:24px;top:40px;width:84px;height:12px;background:var(--verde)"></span><span class="dot rebota" style="right:52px;top:18px;width:26px;height:26px;background:var(--lima)"></span>'
-];
-document.getElementById('pilares').innerHTML = PILARES.map((p, i) => `
-<article class="card-pilar rv" style="transition-delay:${i % 2 * .12}s;position:relative;overflow:hidden;background:#fff;border-radius:32px;padding:clamp(26px,3.5vw,40px);box-shadow:0 8px 30px rgba(13,61,53,.07)">
-<div class="formas" aria-hidden="true">${FORMAS[i]}</div>
-<span style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:${p.c};color:var(--verde);font-weight:800;font-size:20px">${p.n}</span>
-<h3 style="margin-top:16px;font-size:clamp(28px,2.8vw,36px);line-height:1.05;letter-spacing:-.03em">${p.nombre}</h3>
-<p style="margin:4px 0 0;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--naranja-txt)">${p.tec}</p>
-<p style="margin:14px 0 10px;font-size:19px;font-weight:600;color:var(--verde);max-width:420px">“${p.frase}”</p>
-<div role="list">${p.svcs.map(([t, d, k]) => `<div class="svc" role="listitem"><b>${t}</b><span class="pill ${k === 'f' ? 'pill-f' : 'pill-m'}">${k === 'f' ? 'Precio fijo' : 'A medida'}</span><span class="d">${d}</span><a class="q" href="#contacto" data-svc="${esc(t)}">Lo quiero ›</a></div>`).join('')}</div>
-</article>`).join('');
-
+const OFERTA = ["MotusLab Flash","Ordená tu marca","Destrabá el próximo paso","Redes y contenido","Identidad verbal","Venta digital","Diseño y web"];
 // segunda franja (frases)
 const frases = ['Para emprendedores y pymes', 'Elegí solo lo que necesitás', 'Sin paquetes cerrados', 'De la idea a la primera venta', 'Tu marca, coherente de punta a punta'];
 const v2 = frases.map((t) => `<span style="display:inline-flex;align-items:center;gap:20px;padding-right:20px;white-space:nowrap">${t}<span style="display:inline-block;width:22px;height:10px;border-radius:999px;background:var(--verde)"></span></span>`).join('');
 document.getElementById('franja2').innerHTML = v2 + v2 + v2;
 // franja en movimiento
-const items = PILARES.flatMap((p) => p.svcs.map(([t]) => t));
+const items = OFERTA;
 const unaVuelta = items.map((t, i) => `<span style="display:inline-flex;align-items:center;gap:22px;padding-right:22px;white-space:nowrap">${t}<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${i % 2 ? 'var(--naranja)' : 'var(--lima)'}"></span></span>`).join('');
 document.getElementById('franja').innerHTML = unaVuelta + unaVuelta;
 
@@ -385,9 +369,10 @@ const ioR = 'IntersectionObserver' in window ? new IntersectionObserver((es) => 
 ioR ? ioR.observe(reqs) : reqs.classList.add('on');
 // contacto
 const sel = document.getElementById('cServ');
-PILARES.forEach((p) => { const g = document.createElement('optgroup'); g.label = p.n + '. ' + p.nombre + ' (' + p.tec + ')'; p.svcs.forEach(([t]) => { const o = document.createElement('option'); o.textContent = t; g.appendChild(o); }); sel.appendChild(g); });
-['Pack Arranque', 'Pack Lanzamiento'].forEach((t) => { const o = document.createElement('option'); o.textContent = t; sel.appendChild(o); });
-document.addEventListener('click', (e) => { const a = e.target.closest('a[data-svc]'); if (a) sel.value = a.dataset.svc; });
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-svc]');
+  if (a && [...sel.options].some((o) => o.value === a.dataset.svc)) sel.value = a.dataset.svc;
+});
 document.getElementById('cForm').addEventListener('submit', (e) => {
   const f = e.currentTarget;
   // When an approved delivery service is attached, let the browser submit this form directly.
@@ -410,7 +395,13 @@ window.addEventListener('pageshow', () => {
   submit.textContent = 'Enviar consulta';
 });
 
-// test gratuito
+// El diagnóstico conserva cuatro áreas; no son categorías del catálogo.
+const AREAS = [
+  {nombre:'Identidad', paso:'Estrategia de marca e identidad verbal'},
+  {nombre:'Presencia', paso:'Kit Flash de Redes'},
+  {nombre:'Ventas', paso:'Ordená tu venta digital'},
+  {nombre:'Rumbo', paso:'Sesión de claridad'}
+];
 const Q = [
   [0, 'Puedo explicar en una frase qué hace distinta a mi marca.'],
   [0, 'Tengo un logo, colores y tipografías que uso siempre igual.'],
@@ -431,11 +422,12 @@ qf.addEventListener('submit', (e) => {
   if (miss >= 0) { document.getElementById('qErr').textContent = 'Te faltó responder la afirmación ' + (miss + 1) + '.'; sets[miss].querySelector('input').focus(); return; }
   const sc = [0, 0, 0, 0]; sets.forEach((f, i) => { sc[Q[i][0]] += Number(f.querySelector('input:checked').value); });
   const min = Math.min(...sc), weak = sc.map((s, i) => s === min ? i : -1).filter((i) => i >= 0), ok = min >= 4;
-  const tit = ok ? '¡Tu marca tiene buenas bases!' : 'Tu próximo paso: ' + (() => { const n = weak.map((i) => PILARES[i].nombre); return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n[0]; })() + '.';
-  const txt = ok ? 'Las cuatro áreas están en marcha. Una sesión de claridad te puede ayudar a ordenar el próximo salto.' : 'Te recomendamos arrancar por: ' + weak.map((i) => PILARES[i].svcs.filter(([, , k]) => k === 'f').slice(0, 2).map(([t]) => t).join(' o ')).join('; ') + '.';
+  const tit = ok ? '¡Tu marca tiene buenas bases!' : 'Tu próximo paso: ' + (() => { const n = weak.map((i) => AREAS[i].nombre); return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n[0]; })() + '.';
+  const txt = ok ? 'Las cuatro áreas están en marcha. Una sesión de claridad te puede ayudar a ordenar el próximo salto.' : 'Te recomendamos arrancar por: ' + weak.map((i) => AREAS[i].paso).join('; ') + '.' + (weak.length > 1 ? ' Si varias áreas empatan, elegí la que más te traba hoy.' : '');
+  const recomendado = ok ? 'Sesión de claridad' : (weak.length === 1 ? AREAS[weak[0]].paso : '');
   qr.innerHTML = `<p class="eyebrow n" style="margin-bottom:12px">Tu resultado</p><h3 style="font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.025em;margin-bottom:12px">${tit}</h3><p style="margin:0 0 22px;color:var(--texto-2)">${txt}</p>`
-    + '<ul style="margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">' + PILARES.map((p, i) => `<li><div style="display:flex;justify-content:space-between;font-weight:700;color:var(--verde);margin-bottom:6px"><span>${p.nombre}</span><span>${sc[i]}/4</span></div><div style="height:12px;border-radius:999px;background:#F3EDE6;overflow:hidden"><div class="barra-fill" data-w="${Math.max(6, sc[i] * 25)}" style="height:100%;width:0;border-radius:999px;background:${sc[i] >= 4 ? 'var(--lima)' : 'var(--naranja)'}"></div></div></li>`).join('') + '</ul>'
-    + '<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#contacto" class="btn btn-n">Quiero ayuda con esto</a><button type="button" id="qAgain" class="btn btn-b">Volver a responder</button></div>';
+    + '<ul style="margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">' + AREAS.map((p, i) => `<li><div style="display:flex;justify-content:space-between;font-weight:700;color:var(--verde);margin-bottom:6px"><span>${p.nombre}</span><span>${sc[i]}/4</span></div><div style="height:12px;border-radius:999px;background:#F3EDE6;overflow:hidden"><div class="barra-fill" data-w="${Math.max(6, sc[i] * 25)}" style="height:100%;width:0;border-radius:999px;background:${sc[i] >= 4 ? 'var(--lima)' : 'var(--naranja)'}"></div></div></li>`).join('') + '</ul>'
+    + `<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#contacto" class="btn btn-n"${recomendado ? ' data-svc="' + recomendado + '"' : ''}>Quiero ayuda con esto</a><button type="button" id="qAgain" class="btn btn-b">Volver a responder</button></div>`;
   qf.hidden = true; qr.hidden = false; qr.focus(); requestAnimationFrame(() => requestAnimationFrame(() => qr.querySelectorAll('[data-w]').forEach((b) => { b.style.width = b.dataset.w + '%'; })));
   document.getElementById('qAgain').addEventListener('click', () => { qf.reset(); qf.dispatchEvent(new Event('change')); qr.hidden = true; qf.hidden = false; qf.querySelector('input').focus(); });
 });
