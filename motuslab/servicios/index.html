@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Servicios · MotusLab</title>
+<meta name="description" content="Elegí el próximo movimiento para tu marca o pyme: estrategia, redes, web, tienda online y servicios puntuales de MotusLab.">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../marca/motuslab-favicon.svg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --blanco:#FFFFFF; --fondo:#FFFBF6; --durazno:#FFE7DA; --verde:#0D3D35; --texto:#24332F; --texto-2:#4A5753;
+  --naranja:#FF7A3D; --naranja-txt:#C2410C; --lima:#C9E33B; --lima-claro:#F1F8C9; --salvia:#789479; --linea:#EFE6DC;
+  --sans:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:clip}
+a{color:var(--verde)}
+img{max-width:100%;display:block}
+section[id]{scroll-margin-top:76px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--sans);font-weight:800;color:var(--verde);margin:0}
+h2{font-size:clamp(36px,4.8vw,60px);line-height:1.03;letter-spacing:-.04em}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--texto-2)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--verde);background:var(--lima);padding:6px 14px;border-radius:999px;margin:0 0 18px}
+.eyebrow.n{background:var(--naranja)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:13px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-n{background:var(--naranja);color:var(--verde)}
+.btn-v{background:var(--verde);color:#fff}
+.btn-b{background:#fff;color:var(--verde);box-shadow:inset 0 0 0 2px var(--verde)}
+.wordmark{display:inline-flex;align-items:center;gap:6px}
+.wordmark-lab{font-size:13px;line-height:1.15;letter-spacing:0;background:var(--naranja);padding:2px 7px;border-radius:999px}
+.pill{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.pill-f{background:var(--verde);color:#fff}
+.pill-m{background:var(--lima-claro);color:var(--verde);box-shadow:inset 0 0 0 1.5px var(--verde)}
+.foto{background:#fff;padding:9px 9px 12px;border-radius:6px;box-shadow:0 18px 40px rgba(13,61,53,.18)}
+.foto img{filter:grayscale(1) contrast(1.06);border-radius:2px}
+.cinta{position:absolute;width:84px;height:24px;top:-11px;left:50%;transform:translateX(-50%) rotate(-5deg);opacity:.9}
+.dot{position:absolute;border-radius:50%;display:block}
+.pildora{position:absolute;border-radius:999px;display:block}
+.svc{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--linea)}
+.svc b{color:var(--verde)}
+.svc .d{grid-column:1/2;font-size:15px;color:var(--texto-2)}
+.svc a.q{grid-column:2/3;grid-row:2;justify-self:end;font-size:14px;font-weight:800;color:var(--naranja-txt);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.svc a.q:hover{text-decoration:underline}
+.opt{position:relative;display:inline-flex}.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #D9CFC3;color:var(--verde);font-weight:700;cursor:pointer;background:#fff}
+.opt input:checked+span{background:var(--naranja);box-shadow:none;color:var(--verde)}
+.opt input:focus-visible+span{outline:3px solid var(--verde);outline-offset:2px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--verde)}
+label.f input,label.f select,label.f textarea{font:inherit;font-weight:500;font-size:16px;padding:12px 14px;border:1.5px solid #D9CFC3;border-radius:14px;background:#fff;color:var(--texto)}
+/* animaciones */
+@keyframes despega{0%{transform:translate(0,0) scale(.9);opacity:0}15%{opacity:1}70%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes rebota{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.despega{animation:despega 3.6s cubic-bezier(.3,0,.2,1) infinite}
+.flota{animation:flota 5s ease-in-out infinite}
+.gira{animation:gira 22s linear infinite}
+.rebota{animation:rebota 3.2s ease-in-out infinite}
+.marquee{display:flex;width:max-content;animation:cinta 32s linear infinite}
+@keyframes cinta-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.marquee-r{display:flex;width:max-content;animation:cinta-r 38s linear infinite}
+@keyframes sello{to{transform:rotate(360deg)}}
+.sello{animation:sello 16s linear infinite}
+@keyframes palabra-in{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.palabra{display:inline-block;animation:palabra-in .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.late{animation:late 2.4s ease-in-out infinite}
+html.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+.card-pilar{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card-pilar:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(13,61,53,.14)}
+.card-pilar .formas>*{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card-pilar:hover .formas>*{transform:translate(-14px,10px) rotate(-20deg) scale(1.15)}
+.svc{transition:background .25s,padding .25s;border-radius:14px}
+.svc:hover{background:var(--fondo);padding-left:12px;padding-right:12px}
+.svc a.q{transition:transform .25s}.svc:hover a.q{transform:translateX(4px)}
+.btn .fl{display:inline-block;transition:transform .25s}.btn:hover .fl{transform:translateX(5px)}
+.barra-fill{transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.req{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:13px 16px;font-weight:700;color:var(--verde);box-shadow:0 4px 14px rgba(13,61,53,.06)}
+.req-c{flex:0 0 26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px #D9CFC3;display:flex;align-items:center;justify-content:center;transition:background .35s var(--d),box-shadow .35s var(--d),transform .35s var(--d)}
+.req-c::after{content:"";width:7px;height:12px;border:solid var(--verde);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg) scale(0);transition:transform .3s calc(var(--d) + .15s) cubic-bezier(.3,1.6,.5,1)}
+.reqs.on .req-c{background:var(--naranja);box-shadow:none;transform:scale(1.08)}
+.reqs.on .req-c::after{transform:translateY(-2px) rotate(45deg) scale(1)}
+html.js .req-fin{opacity:0;transform:translateY(12px);transition:opacity .6s 1.6s,transform .6s 1.6s}
+html.js .reqs.on~.req-fin{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.req-c,.req-c::after{transition:none!important}html.js .req-fin{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.despega,.flota,.gira,.rebota,.marquee,.marquee-r,.sello,.late,.palabra{animation:none}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}[data-par]{transform:none!important}}
+@media (max-width:880px){.hero-grid{grid-template-columns:1fr!important}.hero-art{min-height:380px!important}}
+@media (max-width:600px){.quien{grid-template-columns:1fr!important}.quien>div:first-child{width:140px!important;height:140px!important}}
+
+
+.service-section{padding:48px 0 104px}
+.service-heading{max-width:710px;margin:0 0 26px}
+.service-heading .lead{margin:12px 0 0}
+.offer-groups{display:grid;gap:12px}
+.offer-group{--offer-border:var(--lima);display:grid;grid-template-columns:minmax(175px,.8fr) minmax(0,2fr);gap:14px 28px;align-items:start;padding:clamp(18px,2.6vw,28px);background:#fff;border-radius:22px;border-left:5px solid var(--offer-border);box-shadow:0 5px 20px rgba(13,61,53,.055);scroll-margin-top:100px}
+.offer-group--estrategia{--offer-border:var(--naranja)}
+.offer-group--pymes{--offer-border:var(--verde)}
+.offer-group--web-tiendas{--offer-border:var(--naranja)}
+.route-badge{font:500 12px/1.4 var(--mono);text-transform:uppercase;color:var(--verde);letter-spacing:.025em;margin:0 0 8px}
+.offer-group h3{font-size:clamp(25px,2.55vw,35px);line-height:1.08;letter-spacing:-.04em}
+.offer-group-intro{font-size:14px;color:var(--texto-2);margin:9px 0 0}
+.offer-list{list-style:none;padding:0;margin:0}
+.offer-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;border-top:1px solid var(--linea);padding:12px 0}
+.offer-item:first-child{border-top:0;padding-top:0}
+.offer-item:last-child{padding-bottom:0}
+.offer-item h4{font-size:17px;line-height:1.25;margin:0 0 5px;color:var(--verde)}
+.offer-item p{font-size:14px;color:var(--texto-2);margin:0}
+.route-cta,.offer-inline{color:var(--verde);font-size:14px;font-weight:800;text-underline-offset:3px}
+.route-cta{background:var(--lima-claro);text-decoration:none;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:5px;padding:0 13px;white-space:nowrap}
+.route-cta:hover,.route-cta:focus-visible{background:var(--lima);text-decoration:underline}
+.route-cta:focus-visible,.offer-inline:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.offer-notes{display:grid;gap:10px;margin-top:18px;padding:4px 0 0}
+.offer-notes p{font-size:14px;color:var(--texto-2);margin:0}
+.offer-notes strong,.offer-process strong{color:var(--verde)}
+.offer-process{margin-top:20px;display:flex;flex-wrap:wrap;gap:4px 10px;padding:13px 17px;border-radius:15px;background:var(--lima-claro);font-size:13px;color:var(--texto)}
+.offer-process span+span::before{content:" · ";font-weight:800;margin-right:7px}
+.form-help{display:block;font-size:13px;font-weight:500;color:var(--texto-2);line-height:1.4}
+@media(max-width:760px){.offer-group{grid-template-columns:1fr}.offer-item:first-child{border-top:1px solid var(--linea);padding-top:12px}}
+@media(max-width:500px){.service-section{padding-bottom:74px}.offer-item{grid-template-columns:1fr;justify-items:start;gap:3px}.offer-notes{grid-template-columns:1fr}.offer-process{display:grid;gap:4px}.offer-process span+span::before{content:none}}
+
+.offer-modules{display:grid;gap:8px;min-width:0}
+.offer-details{min-width:0;border-radius:12px;background:#fff;border:1px solid var(--linea)}
+.offer-details[open]{background:var(--off,#FFFBF6);border-color:var(--verde)}
+.offer-details summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 12px;min-height:52px;border-radius:11px;color:var(--verde)}
+.offer-details summary::-webkit-details-marker{display:none}
+.offer-details summary:hover{background:var(--lima-claro)}
+.offer-details summary:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.offer-summary-text{display:grid;gap:3px;line-height:1.4}
+.offer-summary-text strong{font-size:15px}
+.offer-summary-text>span{font-size:13px;color:var(--texto-2)}
+.offer-toggle{height:27px;width:27px;display:grid;place-items:center;border-radius:50%;font-size:20px;font-weight:800;line-height:1;background:var(--lima-claro)}
+.offer-toggle::before{content:"+"}
+.offer-details[open] .offer-toggle::before{content:"−"}
+.offer-details .offer-list{padding:0 12px 12px}
+.offer-details .offer-item:first-child{border-top:1px solid var(--linea);padding-top:12px}
+.offer-details .offer-item h4{font-size:15px}
+.offer-details .offer-item p b{color:var(--verde)}
+@media(max-width:500px){.offer-details .offer-item{gap:8px}.offer-details summary{padding:10px}.offer-details .offer-list{padding:0 10px 10px}}
+
+.puntual{margin-top:20px;padding:clamp(16px,3vw,28px);background:var(--lima-claro);border-radius:22px;scroll-margin-top:100px}
+.puntual h3{margin:0;color:var(--verde);font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;line-height:1.15}
+.puntual h4{margin:0;color:var(--verde);font-size:16px}
+.puntual p:not(.route-badge){margin:6px 0 0;color:var(--texto-2);font-size:14px}
+.puntual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.puntual-grid>div{padding:13px 14px;background:#fff;border-radius:14px;min-width:0}
+.puntual-grid ul{display:flex;flex-wrap:wrap;gap:2px 10px;list-style:none;padding:0;margin:6px 0 0}
+.puntual-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:14px;color:var(--verde);text-underline-offset:3px}
+.puntual-link:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.puntual p.puntual-other:not(.route-badge){margin-top:13px}
+.puntual-other strong{color:var(--verde)}
+@media(max-width:660px){.puntual-grid{grid-template-columns:1fr}}
+.offer-jump{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:9px}
+.offer-jump a{color:var(--verde);font-size:14px;font-weight:800;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.offer-jump a:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.offer-group--redes{--offer-border:var(--lima)}
+.package-body{padding:0 12px 12px;color:var(--texto-2);font-size:14px}
+.package-body p{margin:6px 0}.package-body b{color:var(--verde)}
+.package-body ul{margin:6px 0 10px;padding-left:21px}
+.package-body li+li{margin-top:4px}.package-body .route-cta{margin-top:5px}
+.puntual-consult{margin-top:14px;padding:13px 14px;border-radius:14px;background:#fff;display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.puntual-consult>div{flex:1 1 300px}
+.puntual-deliverables{margin-top:12px}
+.svc-body{padding:4px 12px 13px}
+.svc-name{margin:4px 0;color:var(--verde);font-size:17px}
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:9px 0}
+.svc-grid>div{background:#fff;border:1px solid var(--linea);padding:9px 10px;border-radius:10px;min-width:0}
+.svc-grid .svc-label{font-size:13px;color:var(--verde);font-weight:800;margin:0 0 3px}
+.svc-grid ul{margin:0;padding-left:18px}
+.svc-grid p:not(.svc-label){margin:0}
+.svc-grid li+li{margin-top:3px}
+.svc-limit{font-size:13px}
+.solo-item p+p{margin-top:4px}
+.solo-item .solo-persona{margin-bottom:5px}
+@media(max-width:580px){.svc-grid{grid-template-columns:1fr}}
+
+.catalog-hero{padding:38px 0 18px}
+.catalog-intro{background:var(--verde);color:#fff;border-radius:24px;padding:clamp(25px,5vw,58px);display:grid;gap:9px}
+.catalog-intro h1{color:#fff;font-size:clamp(38px,7vw,74px);line-height:1;letter-spacing:-.055em}
+.catalog-intro .eyebrow{justify-self:start;margin:0 0 5px}
+.catalog-intro .lead{color:#e0ece6;max-width:58ch;margin:0}
+.catalog-jump{display:flex;flex-wrap:wrap;gap:1px 8px;margin:12px 0 0}
+.catalog-jump a{padding:0 12px;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800;border-radius:999px;background:#fff;text-underline-offset:3px}
+.catalog-main{padding:10px 0 68px}
+.route-steps{list-style:none;padding:0;margin:13px 0 0;display:grid;gap:5px;counter-reset:paso;font-size:13px;color:var(--verde)}
+.route-steps li{display:flex;align-items:baseline;gap:6px;counter-increment:paso}
+.route-steps li::before{content:counter(paso,decimal-leading-zero);font:500 11px var(--mono);background:var(--lima-claro);border-radius:9px;padding:2px 5px}
+.direct-note{padding:9px 12px;border-radius:12px;background:var(--durazno);color:var(--verde);font-size:14px}
+.direct-links{display:flex;flex-wrap:wrap;gap:0 12px}
+.direct-links a{display:inline-flex;align-items:center;min-height:44px}
+.catalog-headnav>a{min-height:40px;display:inline-flex;align-items:center}
+@media(max-width:500px){.catalog-jump a{padding:0 8px}.catalog-headnav>a{min-height:32px}.catalog-main{padding-bottom:44px}}
+</style>
+</head>
+<body>
+<header style="position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:1px solid var(--linea)">
+  <nav class="wrap catalog-headnav" aria-label="Principal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 12px;padding-top:8px;padding-bottom:8px">
+    <a href="../" aria-label="Volver a la portada de MotusLab" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--verde);font-weight:800"><img src="../marca/motuslab-isotipo-transparente.svg" alt="" width="24" height="24"> MotusLab</a>
+    <a href="../#contacto" class="btn btn-n" style="padding:7px 14px;font-size:14px">Hablemos</a>
+  </nav>
+</header>
+<main>
+  <section class="catalog-hero wrap" aria-labelledby="catalogo-titulo">
+    <div class="catalog-intro"><p class="eyebrow">Servicios</p><h1 id="catalogo-titulo">Tu próximo movimiento.</h1><p class="lead">Elegí qué necesitás resolver hoy. Cada opción te muestra qué recibís, cómo trabajamos y qué se define en tu propuesta.</p></div>
+    <nav class="catalog-jump" aria-label="Ir a un servicio"><a href="#estrategia">Marca</a><a href="#redes">Redes</a><a href="#pymes">Pymes</a><a href="#web-tiendas">Web y Tiendas</a><a href="#pedido-puntual">Consultoría y pedidos puntuales</a></nav>
+  </section>
+  <div class="wrap catalog-main">
+    <div class="offer-groups"><article id="estrategia" class="offer-group offer-group--estrategia" aria-labelledby="ruta-estrategia">
+  <div><p class="route-badge">01 · Marca</p><h3 id="ruta-estrategia">Dale forma a tu marca</h3><p class="offer-group-intro">Pasá de tener una idea, o una marca dispersa, a poder explicarla y usarla con claridad.</p><ol class="route-steps" aria-label="Etapas"><li>Definimos la base</li><li>Validamos el rumbo</li><li>Lo llevamos a piezas si hace falta</li></ol></div>
+  <div class="offer-modules"><details class="offer-details package-details">
+  <summary><span class="offer-summary-text"><strong>Construí tu marca</strong><span>Cuando todavía estás definiendo qué te diferencia y cómo contarlo.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+  <div class="package-body svc-body"><div class="svc-grid"><div><p class="svc-label">Qué te llevás</p><ul><li>Manual conceptual y verbal: público, propuesta de valor, análisis de competidores, tono y mensajes clave.</li><li>Si elegís la ruta completa: logo, manual visual, 5 plantillas editables y 2 aplicaciones acordadas.</li></ul></div><div><p class="svc-label">Cómo trabajamos</p><p>Primero validamos la estrategia con vos; después, si querés sumar diseño, la llevamos a tu identidad.</p></div></div><p class="svc-limit">Podés contratar el manual por separado y retomar el diseño cuando lo necesites. El naming se cotiza aparte.</p><a class="route-cta" href="../?servicio=Constru%C3%AD%20tu%20marca#contacto" aria-label="Consultar por Construí tu marca">Consultar <span aria-hidden="true">↗</span></a></div>
+</details>
+<details class="offer-details package-details">
+  <summary><span class="offer-summary-text"><strong>Marca Express</strong><span>Si la idea ya está encaminada y querés una identidad lista para usar.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+  <div class="package-body svc-body"><div class="svc-grid"><div><p class="svc-label">Qué te llevás</p><ul><li>Guía breve de propuesta y mensajes clave.</li><li>Logo y versiones, colores, tipografías, guía de uso y 2 plantillas editables.</li></ul></div><div><p class="svc-label">Cómo trabajamos</p><p>Partimos de lo que ya tenés, hacemos una charla breve para alinear lo esencial y revisamos la propuesta visual con vos.</p></div></div><p class="svc-limit">No incluye investigación de marca desde cero. Si solo necesitás un logo o una identidad visual, también podés pedirlos por separado.</p><a class="route-cta" href="../?servicio=Marca%20Express#contacto" aria-label="Consultar por Marca Express">Consultar <span aria-hidden="true">↗</span></a></div>
+</details><div class="direct-note"><strong>¿Solo necesitás una parte?</strong><div class="direct-links"><a class="offer-inline" href="../?servicio=Estrategia%20de%20marca%20e%20identidad%20verbal#contacto">Manual conceptual</a><a class="offer-inline" href="../?servicio=Identidad%20visual#contacto">Identidad visual</a><a class="offer-inline" href="../?servicio=Nombre%20para%20tu%20marca#contacto">Nombre para tu marca</a></div></div></div>
+</article>
+<article id="redes" class="offer-group offer-group--redes" aria-labelledby="ruta-redes">
+  <div><p class="route-badge">02 · Redes</p><h3 id="ruta-redes">Encontrá tu ritmo</h3><p class="offer-group-intro">Podemos darte la dirección, dejarte el contenido listo o acompañarte mes a mes.</p><ol class="route-steps" aria-label="Etapas"><li>Elegimos un objetivo</li><li>Lo bajamos a contenidos</li><li>Revisamos qué funcionó</li></ol></div>
+  <div class="offer-modules"><details class="offer-details package-details">
+  <summary><span class="offer-summary-text"><strong>Redes en marcha</strong><span>Tu equipo de marketing digital para redes, mes a mes.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+  <div class="package-body svc-body"><div class="svc-grid"><div><p class="svc-label">Qué te llevás</p><ul><li>Dirección mensual: objetivos, mensajes y un calendario para los canales acordados.</li><li>Producción y publicación: textos, diseño y edición acordada; vos aprobás y nosotros programamos y publicamos.</li><li>Seguimiento: resumen de resultados y ajustes para el próximo mes.</li></ul></div><div><p class="svc-label">Cómo trabajamos</p><p>Arrancamos conociendo tu marca y definimos frecuencia, formatos, canales y materiales en tu propuesta. Mantenemos el ciclo de planificación, producción y revisión cada mes.</p></div></div><p class="svc-limit">La pauta, la atención de mensajes y comentarios y la producción de fotos o videos desde cero se cotizan por separado.</p><a class="route-cta" href="../?servicio=Redes%20en%20marcha#contacto" aria-label="Consultar por Redes en marcha">Consultar <span aria-hidden="true">↗</span></a></div>
+</details>
+<details class="offer-details package-details">
+  <summary><span class="offer-summary-text"><strong>Un mes listo</strong><span>Nosotros preparamos el contenido; vos publicás.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+  <div class="package-body svc-body"><div class="svc-grid"><div><p class="svc-label">Qué te llevás</p><ul><li>Calendario de 30 días con fechas sugeridas.</li><li>Piezas finales con textos y diseños, listas para publicar.</li></ul></div><div><p class="svc-label">Cómo trabajamos</p><p>Acordamos cantidad, formatos y materiales a partir de tu marca. Revisás el contenido antes de la entrega.</p></div></div><p class="svc-limit">No incluye programación ni gestión posterior.</p><a class="route-cta" href="../?servicio=30%20d%C3%ADas%20de%20contenido%20listo%20para%20publicar#contacto" aria-label="Consultar por 30 días de contenido listo para publicar">Consultar <span aria-hidden="true">↗</span></a></div>
+</details>
+<details class="offer-details package-details">
+  <summary><span class="offer-summary-text"><strong>Una voz clara</strong><span>Querés saber qué decir antes de ponerte a producir.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+  <div class="package-body svc-body"><div class="svc-grid"><div><p class="svc-label">Qué te llevás</p><ul><li>Guía de mensajes y tono, temas de contenido y ejemplos de textos.</li><li>Recomendaciones de formatos y canales según el objetivo.</li></ul></div><div><p class="svc-label">Cómo trabajamos</p><p>Revisamos tu marca y tus perfiles; te entregamos la guía para que vos o tu equipo la implementen.</p></div></div><p class="svc-limit">No incluye calendario de publicaciones, diseño ni gestión.</p><a class="route-cta" href="../?servicio=Estrategia%20y%20mensajes%20para%20redes#contacto" aria-label="Consultar por Estrategia y mensajes para redes">Consultar <span aria-hidden="true">↗</span></a></div>
+</details>
+<details class="offer-details package-details">
+  <summary><span class="offer-summary-text"><strong>Una fecha, un plan</strong><span>Contenido para un lanzamiento o evento especial.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+  <div class="package-body svc-body"><div class="svc-grid"><div><p class="svc-label">Qué te llevás</p><ul><li>Plan de contenidos para la fecha: previa, día del evento o después, según el alcance.</li><li>Textos y diseños finales listos para publicar.</li></ul></div><div><p class="svc-label">Cómo trabajamos</p><p>Nos compartís el objetivo, la fecha y el material que tenés. Acordamos las piezas y el orden de publicación.</p></div></div><p class="svc-limit">No es un abono mensual; no incluye cobertura presencial salvo que se acuerde.</p><a class="route-cta" href="../?servicio=Contenido%20para%20un%20lanzamiento%20o%20evento#contacto" aria-label="Consultar por Contenido para un lanzamiento o evento">Consultar <span aria-hidden="true">↗</span></a></div>
+</details></div>
+</article>
+<article id="pymes" class="offer-group offer-group--pymes" aria-labelledby="ruta-pymes">
+        <div><p class="route-badge">03 · Para empresas que ya están en marcha</p><h3 id="ruta-pymes">Pymes en crecimiento</h3><p class="offer-group-intro">Tu empresa ya está en marcha. ¿Qué necesitás ordenar para seguir creciendo?</p></div>
+        <div class="offer-modules">
+          <details class="offer-details package-details">
+            <summary><span class="offer-summary-text"><strong>Se nos pierden ventas en el seguimiento</strong><span>Ordená el camino de la primera consulta a la propuesta.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <div class="package-body svc-body">
+              <h4 class="svc-name">Proceso y mensajes comerciales</h4>
+              <p><b>Es para vos si</b> llegan consultas, pero se enfrían antes de convertirse en ventas.</p>
+              <div class="svc-grid">
+                <div><p class="svc-label">Qué te llevás</p><ul><li>Un mapa del proceso comercial con etapas, responsables y próximos pasos.</li><li>Mensajes alineados y materiales acordados, como una presentación comercial o un guion de seguimiento.</li></ul></div>
+                <div><p class="svc-label">Cómo trabajamos</p><p>Revisamos con tu equipo cómo entra una consulta y qué pasa después. Elegimos dónde intervenir y dejamos las herramientas listas para poner a prueba el cambio.</p></div>
+              </div>
+              
+              <a class="route-cta" href="../?servicio=Proceso%20y%20mensajes%20comerciales#contacto" aria-label="Consultar por Proceso y mensajes comerciales">Consultar <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="offer-details package-details">
+            <summary><span class="offer-summary-text"><strong>Creció el equipo y todo sigue pasando por mí</strong><span>Aclarar quién hace qué y resolver un freno concreto.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <div class="package-body svc-body">
+              <h4 class="svc-name">Roles y procesos del equipo</h4>
+              <p><b>Es para vos si</b> creció el equipo, se duplican tareas o las decisiones siguen pasando por vos.</p>
+              <div class="svc-grid">
+                <div><p class="svc-label">Qué te llevás</p><ul><li>Un mapa del proceso que hoy se traba, con responsables por etapa y acuerdos de trabajo para simplificarlo.</li></ul></div>
+                <div><p class="svc-label">Cómo trabajamos</p><p>Elegimos un proceso concreto, escuchamos a quienes lo hacen y acordamos una forma más clara de repartir tareas, pasarlas y tomar decisiones.</p></div>
+              </div>
+              
+              <a class="route-cta" href="../?servicio=Roles%20y%20procesos%20del%20equipo#contacto" aria-label="Consultar por Roles y procesos del equipo">Consultar <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="offer-details package-details">
+            <summary><span class="offer-summary-text"><strong>Cada equipo trabaja a su manera</strong><span>Empezá a construir una cultura que se note en el día a día.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <div class="package-body svc-body">
+              <h4 class="svc-name">Cultura y comunicación interna</h4>
+              <p><b>Es para vos si</b> cada equipo trabaja a su manera y cuesta transmitir cómo se hacen las cosas acá.</p>
+              <div class="svc-grid">
+                <div><p class="svc-label">Qué te llevás</p><ul><li>Un diagnóstico inicial y acuerdos prácticos sobre comunicación, formas de trabajo e incorporación de personas.</li></ul></div>
+                <div><p class="svc-label">Cómo trabajamos</p><p>Escuchamos a referentes del equipo, detectamos dónde se perdió claridad y definimos prioridades con ejemplos que puedan aplicar en el día a día.</p></div>
+              </div>
+              
+              <a class="route-cta" href="../?servicio=Cultura%20y%20comunicaci%C3%B3n%20interna#contacto" aria-label="Consultar por Cultura y comunicación interna">Consultar <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="offer-details package-details">
+            <summary><span class="offer-summary-text"><strong>Queremos llegar a otro mercado</strong><span>Adaptá cómo presentás tu empresa al nuevo público.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <div class="package-body svc-body">
+              <h4 class="svc-name">Adaptación a nuevos mercados</h4>
+              <p><b>Es para vos si</b> querés vender en otra región o país y no sabés qué parte de tu mensaje conviene adaptar.</p>
+              <div class="svc-grid">
+                <div><p class="svc-label">Qué te llevás</p><ul><li>Una revisión de la propuesta para el público elegido, mensajes y argumentos de venta adaptados y una presentación para ese mercado.</li></ul></div>
+                <div><p class="svc-label">Cómo trabajamos</p><p>Revisamos el mercado, qué espera ese público y cómo comunica la competencia. Conservamos lo que distingue a tu marca y ajustamos lo que cambia con el contexto.</p></div>
+              </div>
+              
+              <a class="route-cta" href="../?servicio=Adaptaci%C3%B3n%20a%20nuevos%20mercados#contacto" aria-label="Consultar por Adaptación a nuevos mercados">Consultar <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="offer-details package-details">
+            <summary><span class="offer-summary-text"><strong>Sabemos que algo nos frena, pero no por dónde empezar</strong><span>Podés contratar solo el diagnóstico, sin un proyecto de implementación.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <div class="package-body svc-body">
+              <h4 class="svc-name">Diagnóstico para pymes</h4>
+              <p><b>Es para vos si</b> sabés que algo frena el crecimiento, pero todavía no está claro qué conviene resolver primero.</p>
+              <div class="svc-grid">
+                <div><p class="svc-label">Qué te llevás</p><ul><li>Una hoja de ruta breve con las prioridades, por qué importan y qué paso dar primero.</li></ul></div>
+                <div><p class="svc-label">Cómo trabajamos</p><p>Revisamos el contexto y los materiales que ya usás, y conversamos sobre dónde se está trabando el trabajo. El diagnóstico se puede contratar sin implementación.</p></div>
+              </div>
+              
+              <a class="route-cta" href="../?servicio=Diagn%C3%B3stico%20para%20pymes#contacto" aria-label="Consultar por Diagnóstico para pymes">Consultar <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+        </div>
+      </article>
+<article id="web-tiendas" class="offer-group offer-group--web-tiendas" aria-labelledby="ruta-web-tiendas">
+        <div><p class="route-badge">04 · Vendé o mostrá lo que hacés</p><h3 id="ruta-web-tiendas">Abrí tu espacio online</h3><p class="offer-group-intro">Podés contratar el sitio o la tienda por separado, con la identidad que ya tenés.</p><ol class="route-steps" aria-label="Etapas"><li>Definimos qué tiene que hacer</li><li>Diseñamos y armamos</li><li>Probamos el recorrido</li></ol></div>
+        <div class="offer-modules">
+          <details class="offer-details package-details">
+            <summary><span class="offer-summary-text"><strong>Tienda online en Tiendanube</strong><span>Para vender por internet con catálogo, medios de pago y envíos.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <div class="package-body svc-body">
+              
+              <p><b>Es para vos si</b> querés vender online y gestionar por tu cuenta el catálogo y los pedidos.</p>
+              <div class="svc-grid">
+                <div><p class="svc-label">Qué te llevás</p><ul><li>Tienda con tu identidad, carga inicial de los productos acordados y configuración de pagos y envíos elegidos.</li><li>Una guía breve para actualizarla y gestionar pedidos.</li></ul></div>
+                <div><p class="svc-label">Cómo trabajamos</p><p>Definimos catálogo, pagos y envíos. Armamos y revisamos con vos el recorrido de compra antes de entregar la tienda.</p></div>
+              </div>
+              <p class="svc-limit">El plan de Tiendanube y las herramientas de terceros que hagan falta se contratan aparte.</p>
+              <a class="route-cta" href="../?servicio=Tienda%20online%20en%20Tiendanube#contacto" aria-label="Consultar por Tienda online en Tiendanube">Consultar <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="offer-details package-details">
+            <summary><span class="offer-summary-text"><strong>Sitio web a medida</strong><span>Para presentar tu empresa, captar consultas o resolver una necesidad específica.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+            <div class="package-body svc-body">
+              
+              <p><b>Es para vos si</b> necesitás presentar tu empresa, captar consultas o resolver una función que una plantilla no cubre.</p>
+              <div class="svc-grid">
+                <div><p class="svc-label">Qué te llevás</p><ul><li>Estructura, diseño para celular y escritorio y desarrollo de las páginas y funciones acordadas.</li><li>Una vía de contacto clara, por ejemplo, un formulario o WhatsApp.</li></ul></div>
+                <div><p class="svc-label">Cómo trabajamos</p><p>Acordamos páginas, funcionalidades y materiales. Revisás la propuesta de diseño antes del desarrollo y probamos el sitio antes de entregarlo.</p></div>
+              </div>
+              <p class="svc-limit">Dominio, alojamiento e integraciones se definen en la propuesta.</p>
+              <a class="route-cta" href="../?servicio=Sitio%20web%20a%20medida#contacto" aria-label="Consultar por Sitio web a medida">Consultar <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+        </div>
+      </article></div>
+    <aside class="puntual" id="pedido-puntual" aria-labelledby="puntual-titulo">
+      <p class="route-badge">A la carta</p>
+      <h3 id="puntual-titulo">¿Necesitás algo puntual?</h3>
+      <p class="puntual-intro">Podés consultar por una sola pieza, pedir una segunda mirada o resolver una decisión sin contratar un paquete.</p>
+      <div class="puntual-consult" id="consultoria">
+        <div><h4>Consultoría puntual · Sesión de claridad</h4><p>Si necesitás una segunda mirada, nos contás qué te traba y lo trabajamos en una sesión. Te llevás un resumen con tres próximos pasos. No hace falta contratar la implementación.</p></div>
+        <a class="route-cta" href="../?servicio=Sesi%C3%B3n%20de%20claridad#contacto" aria-label="Consultar por Sesión de claridad">Consultar por una sesión ↗</a>
+      </div>
+      <div class="puntual-grid">
+        <div>
+          <h4>Con un formulario corto</h4>
+          <p>Nos contás qué necesitás y compartís tus materiales o referencias. Si con eso alcanza, no hace falta reunirnos.</p>
+          <ul>
+            <li><a class="puntual-link" href="../?servicio=Plantillas%20Canva%20para%20tu%20marca#contacto">Plantillas Canva</a></li>
+            <li><a class="puntual-link" href="../?servicio=Kit%20Flash%20de%20Redes#contacto">Kit de contenidos</a></li>
+            <li><a class="puntual-link" href="../?servicio=Diagn%C3%B3stico%20de%20redes#contacto">Diagnóstico de redes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Con una charla breve</h4>
+          <p>Para algunas piezas necesitamos conocer un poco tu marca. Una o dos charlas cortas, según el pedido, son parte del trabajo; no tenés que contratar branding completo.</p>
+          <ul>
+            <li><a class="puntual-link" href="../?servicio=Logo%20o%20redise%C3%B1o%20de%20logo#contacto">Solo el logo</a></li>
+            <li><a class="puntual-link" href="../?servicio=Nombre%20para%20tu%20marca#contacto">Nombre para tu marca</a></li>
+            <li><a class="puntual-link" href="../?servicio=Presentaci%C3%B3n%20comercial%20o%20institucional#contacto">Una presentación</a></li>
+          </ul>
+        </div>
+      </div>
+      <details class="offer-details puntual-deliverables">
+        <summary><span class="offer-summary-text"><strong>Qué incluye cada pedido puntual</strong><span>Plantillas, diagnóstico, nombre, branding o piezas por separado.</span></span><span class="offer-toggle" aria-hidden="true"></span></summary>
+        <ul class="offer-list">
+          <li class="offer-item solo-item"><div><h4>Plantillas Canva para tu marca</h4><p class="solo-persona">Ya sabés qué querés publicar, pero necesitás una base visual.</p><p><b>Te llevás:</b> Plantillas Canva editables con tu identidad. No incluyen textos ni calendario.</p><p><b>Cómo trabajamos:</b> Nos pasás referencias, identidad y formatos; no hace falta reunión si el formulario alcanza.</p></div><a class="route-cta" href="../?servicio=Plantillas%20Canva%20para%20tu%20marca#contacto" aria-label="Consultar por Plantillas Canva para tu marca">Consultar <span aria-hidden="true">↗</span></a></li>
+          <li class="offer-item solo-item"><div><h4>Kit Flash de Redes</h4><p class="solo-persona">Querés dejar de improvisar sin delegar tus redes.</p><p><b>Te llevás:</b> 5 plantillas Canva, 10 ideas adaptadas a tu marca y una guía de ganchos, textos y llamados a la acción. Vos terminás los textos y publicás.</p><p><b>Cómo trabajamos:</b> Nos contás qué vendés y a quién en un formulario corto.</p></div><a class="route-cta" href="../?servicio=Kit%20Flash%20de%20Redes#contacto" aria-label="Consultar por Kit Flash de Redes">Consultar <span aria-hidden="true">↗</span></a></li>
+          <li class="offer-item solo-item"><div><h4>Diagnóstico de redes</h4><p class="solo-persona">Querés saber qué mejorar sin delegar la gestión.</p><p><b>Te llevás:</b> Informe breve con observaciones de tus perfiles y contenidos y mejoras por prioridad.</p><p><b>Cómo trabajamos:</b> Nos pasás los perfiles, el objetivo y las métricas que tengas a mano; no incluye publicación.</p></div><a class="route-cta" href="../?servicio=Diagn%C3%B3stico%20de%20redes#contacto" aria-label="Consultar por Diagnóstico de redes">Consultar <span aria-hidden="true">↗</span></a></li>
+          
+          
+          <li class="offer-item solo-item"><div><h4>Logo o rediseño de logo</h4><p class="solo-persona">Necesitás solo el logo, no un proceso completo de marca.</p><p><b>Te llevás:</b> Logo nuevo o ajustado, con versiones y archivos para uso digital e impresión.</p><p><b>Cómo trabajamos:</b> Una charla breve para entender qué querés transmitir. Después revisamos la propuesta visual con vos.</p></div><a class="route-cta" href="../?servicio=Logo%20o%20redise%C3%B1o%20de%20logo#contacto" aria-label="Consultar por Logo o rediseño de logo">Consultar <span aria-hidden="true">↗</span></a></li>
+          <li class="offer-item solo-item"><div><h4>Nombre para tu marca</h4><p class="solo-persona">La idea está clara, pero te falta cómo llamarla.</p><p><b>Te llevás:</b> Opciones de nombre con su lógica y una recomendación. No incluye logo ni registro.</p><p><b>Cómo trabajamos:</b> Arrancamos con una charla sobre lo que ofrecés, tu público y referencias que querés seguir o evitar.</p></div><a class="route-cta" href="../?servicio=Nombre%20para%20tu%20marca#contacto" aria-label="Consultar por Nombre para tu marca">Consultar <span aria-hidden="true">↗</span></a></li>
+          <li class="offer-item solo-item"><div><h4>Estrategia de marca e identidad verbal</h4><p class="solo-persona">Querés definir quién sos y cómo contarlo antes de pasar al diseño.</p><p><b>Te llevás:</b> Manual conceptual y verbal con análisis de competidores, público, propuesta de valor, posicionamiento, relato, tono y mensajes. No incluye logo ni manual visual.</p><p><b>Cómo trabajamos:</b> Trabajamos el concepto con vos, validamos las decisiones y las dejamos por escrito en el manual.</p></div><a class="route-cta" href="../?servicio=Estrategia%20de%20marca%20e%20identidad%20verbal#contacto" aria-label="Consultar por Estrategia de marca e identidad verbal">Consultar <span aria-hidden="true">↗</span></a></li>
+          <li class="offer-item solo-item"><div><h4>Identidad visual</h4><p class="solo-persona">La estrategia ya está definida y solo necesitás traducirla al diseño.</p><p><b>Te llevás:</b> Logo y variantes, colores, tipografías y guía visual de uso.</p><p><b>Cómo trabajamos:</b> Partimos de tus materiales y una charla breve. Revisamos la propuesta visual con vos antes de entregar.</p></div><a class="route-cta" href="../?servicio=Identidad%20visual#contacto" aria-label="Consultar por Identidad visual">Consultar <span aria-hidden="true">↗</span></a></li>
+          <li class="offer-item solo-item"><div><h4>Presentación comercial o institucional</h4><p class="solo-persona">Necesitás una pieza editable para presentar tu empresa, un servicio o una propuesta.</p><p><b>Te llevás:</b> Presentación editable con estructura y diseño acordados.</p><p><b>Cómo trabajamos:</b> Vemos para quién es, qué querés que haga después de verla y con qué materiales contamos.</p></div><a class="route-cta" href="../?servicio=Presentaci%C3%B3n%20comercial%20o%20institucional#contacto" aria-label="Consultar por Presentación comercial o institucional">Consultar <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </details>
+      <p class="puntual-other"><strong>¿Tenés otra idea en mente?</strong> Contanos qué querés hacer. Si no está en la lista, vemos cómo darle forma. <a class="offer-inline" href="../?servicio=Otra%20idea%20o%20pedido%20puntual#contacto">Consultar por otra idea</a></p>
+    </aside>
+    <div class="offer-notes"><p><strong>Descargables en preparación.</strong> Guías y plantillas genéricas para usar por tu cuenta, sin enviarnos información de tu marca.</p></div>
+    <div class="offer-process"><strong>¿Cómo arrancamos?</strong><span>Elegís un servicio</span><span>Nos contás el contexto</span><span>Recibís una propuesta con entregables, plazos e inversión</span></div>
+  </div>
+</main>
+<footer style="background:var(--verde);color:#BCCBC0;padding:28px 0"><div class="wrap"><span style="color:#fff;font-weight:800">MotusLab</span> · Parte de <a href="../../" style="color:var(--lima)">MOTUS Group</a></div></footer>
+</body>
+</html>
