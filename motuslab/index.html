@@ -143,6 +143,19 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 .offer-details .offer-item h4{font-size:15px}
 .offer-details .offer-item p b{color:var(--verde)}
 @media(max-width:500px){.offer-details .offer-item{gap:8px}.offer-details summary{padding:10px}.offer-details .offer-list{padding:0 10px 10px}}
+
+.puntual{margin-top:20px;padding:clamp(16px,3vw,28px);background:var(--lima-claro);border-radius:22px;scroll-margin-top:100px}
+.puntual h3{margin:0;color:var(--verde);font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;line-height:1.15}
+.puntual h4{margin:0;color:var(--verde);font-size:16px}
+.puntual p:not(.route-badge){margin:6px 0 0;color:var(--texto-2);font-size:14px}
+.puntual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.puntual-grid>div{padding:13px 14px;background:#fff;border-radius:14px;min-width:0}
+.puntual-grid ul{display:flex;flex-wrap:wrap;gap:2px 10px;list-style:none;padding:0;margin:6px 0 0}
+.puntual-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:14px;color:var(--verde);text-underline-offset:3px}
+.puntual-link:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.puntual p.puntual-other:not(.route-badge){margin-top:13px}
+.puntual-other strong{color:var(--verde)}
+@media(max-width:660px){.puntual-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -307,6 +320,32 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
         </div>
       </article>
     </div>
+    <aside class="puntual" id="pedido-puntual" aria-labelledby="puntual-titulo">
+      <p class="route-badge">A la carta</p>
+      <h3 id="puntual-titulo">¿Necesitás algo puntual?</h3>
+      <p class="puntual-intro">Podés pedir una sola cosa, sin contratar un paquete. Así arrancamos según lo que necesites:</p>
+      <div class="puntual-grid">
+        <div>
+          <h4>Con un formulario corto</h4>
+          <p>Nos contás qué necesitás y compartís tus materiales o referencias. Si con eso alcanza, no hace falta reunirnos.</p>
+          <ul>
+            <li><a class="puntual-link" href="#contacto" data-svc="Plantillas Canva para tu marca">Plantillas Canva</a></li>
+            <li><a class="puntual-link" href="#contacto" data-svc="Kit Flash de Redes">Kit de contenidos</a></li>
+            <li><a class="puntual-link" href="#contacto" data-svc="Diagnóstico de redes">Diagnóstico de redes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Con una charla breve</h4>
+          <p>Para algunas piezas necesitamos conocer un poco tu marca. Una o dos charlas cortas, según el pedido, son parte del trabajo; no tenés que contratar branding completo.</p>
+          <ul>
+            <li><a class="puntual-link" href="#contacto" data-svc="Logo o rediseño de logo">Solo el logo</a></li>
+            <li><a class="puntual-link" href="#contacto" data-svc="Nombre para tu marca">Nombre para tu marca</a></li>
+            <li><a class="puntual-link" href="#contacto" data-svc="Presentación comercial o institucional">Una presentación</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="puntual-other"><strong>¿Tenés otra idea en mente?</strong> Contanos qué querés hacer. Si no está en la lista, vemos cómo darle forma. <a class="offer-inline" href="#contacto" data-svc="Otra idea o pedido puntual">Consultar por otra idea</a></p>
+    </aside>
     <div class="offer-notes">
       <p><strong>Descargables en preparación.</strong> Guías y plantillas genéricas para usar por tu cuenta, sin pasar un brief. No son lo mismo que las plantillas adaptadas a tu marca.</p>
       <p><strong>¿Necesitás una web o tienda?</strong> Podemos trabajar con profesionales aliados, como proyecto independiente. <a class="offer-inline" href="#contacto" data-svc="Diseño y web">Consultar por web o tienda</a></p>
@@ -368,7 +407,7 @@ html.js .reqs.on~.req-fin{opacity:1;transform:none}
 <label class="f">Tu nombre<input name="nombre" autocomplete="name" maxlength="100" required></label>
 <label class="f">Tu email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
 <label class="f">Tu negocio o emprendimiento<input name="emprendimiento" autocomplete="organization" maxlength="150"></label>
-<label class="f">¿Qué servicio te interesa?<select name="servicio" id="cServ"><option>Todavía no lo sé</option><optgroup label="MotusLab Flash"><option>Plantillas Canva para tu marca</option><option>Kit Flash de Redes</option><option>Contenido para un lanzamiento o evento</option></optgroup><optgroup label="Ordená tu marca"><option>Sesión de claridad</option><option>Nombre para tu marca</option><option>Estrategia de marca e identidad verbal</option><option>Logo o rediseño de logo</option><option>Identidad visual</option><option>Diagnóstico de redes</option><option>Estrategia de redes y contenidos</option><option>Gestión mensual de redes</option></optgroup><optgroup label="Volvé a avanzar"><option>Ordená tu venta digital</option><option>Que vender no dependa solo de vos</option></optgroup><option value="Diseño y web">Web, tienda u otro diseño</option></select></label>
+<label class="f">¿Qué servicio te interesa?<select name="servicio" id="cServ"><option>Todavía no lo sé</option><optgroup label="MotusLab Flash"><option>Plantillas Canva para tu marca</option><option>Kit Flash de Redes</option><option>Contenido para un lanzamiento o evento</option></optgroup><optgroup label="Ordená tu marca"><option>Sesión de claridad</option><option>Nombre para tu marca</option><option>Estrategia de marca e identidad verbal</option><option>Logo o rediseño de logo</option><option>Identidad visual</option><option>Diagnóstico de redes</option><option>Estrategia de redes y contenidos</option><option>Gestión mensual de redes</option></optgroup><optgroup label="Volvé a avanzar"><option>Ordená tu venta digital</option><option>Que vender no dependa solo de vos</option></optgroup><option value="Diseño y web">Web, tienda u otro diseño</option><optgroup label="Otros pedidos puntuales"><option>Presentación comercial o institucional</option><option>Otra idea o pedido puntual</option></optgroup></select></label>
 <label class="f">Contanos un poco más <span class="form-help" id="cMsgHelp" aria-live="polite">Contanos qué querés resolver. Si tenés una web o un perfil, podés compartir el link.</span><textarea name="mensaje" rows="4" id="cMsg" maxlength="3000" aria-label="Contanos un poco más" aria-describedby="cMsgHelp" required></textarea></label>
 <p style="margin:0;font-size:14px;color:var(--texto-2)">Usamos los datos que compartís para responderte. El formulario se envía mediante Google.</p>
 <button type="submit" class="btn btn-v" style="align-self:flex-start">Enviar consulta</button>
@@ -427,7 +466,7 @@ const ioR = 'IntersectionObserver' in window ? new IntersectionObserver((es) => 
 ioR ? ioR.observe(reqs) : reqs.classList.add('on');
 // contacto
 const sel = document.getElementById('cServ');
-const preguntas = {"Plantillas Canva para tu marca":"Contanos qué formatos necesitás (posteos, historias u otros) y compartí tu logo, colores o referencias si ya los tenés.","Kit Flash de Redes":"Contanos qué vendés, a quién y qué querés comunicar. Si tenés un perfil o web, sumá el link.","Contenido para un lanzamiento o evento":"Contanos qué vas a lanzar, cuándo, en qué canales y cuántas publicaciones imaginás. Sumá links o materiales que ya tengas.","Sesión de claridad":"Contanos qué decisión te cuesta tomar y qué probaste hasta ahora.","Nombre para tu marca":"Contanos qué vas a ofrecer, para quién y qué nombres o estilos te gustan o querés evitar.","Estrategia de marca e identidad verbal":"Contanos qué ofrecés, a quién querés llegar y qué te cuesta explicar de tu marca.","Logo o rediseño de logo":"Pasá tu logo actual si existe y contanos qué querés cambiar o qué necesitás que transmita el nuevo.","Identidad visual":"Compartí tu estrategia o referencias si ya las tenés y contanos dónde vas a aplicar la identidad.","Diagnóstico de redes":"Pasá los links de tus perfiles y contanos qué querés que revisemos o mejoremos.","Estrategia de redes y contenidos":"Pasá los links de tus redes, qué querés lograr y cuánto tiempo o equipo tenés para producir y publicar.","Gestión mensual de redes":"Pasá los perfiles y contanos qué canales querés delegar, qué ritmo de publicación necesitás y si también buscás atención de mensajes.","Ordená tu venta digital":"Contanos dónde llegan tus consultas, dónde se traba la venta y cómo compran hoy tus clientes.","Que vender no dependa solo de vos":"Contanos quién atiende o vende, qué termina dependiendo de vos y qué materiales usan hoy.","Diseño y web":"Contanos si necesitás una web, una tienda u otra pieza, qué materiales ya tenés y si hay una fecha importante."};
+const preguntas = {"Plantillas Canva para tu marca":"Contanos qué formatos necesitás (posteos, historias u otros) y compartí tu logo, colores o referencias si ya los tenés.","Kit Flash de Redes":"Contanos qué vendés, a quién y qué querés comunicar. Si tenés un perfil o web, sumá el link.","Contenido para un lanzamiento o evento":"Contanos qué vas a lanzar, cuándo, en qué canales y cuántas publicaciones imaginás. Sumá links o materiales que ya tengas.","Sesión de claridad":"Contanos qué decisión te cuesta tomar y qué probaste hasta ahora.","Nombre para tu marca":"Contanos qué vas a ofrecer, para quién y qué nombres o estilos te gustan o querés evitar.","Estrategia de marca e identidad verbal":"Contanos qué ofrecés, a quién querés llegar y qué te cuesta explicar de tu marca.","Logo o rediseño de logo":"Pasá tu logo actual si existe y contanos qué querés cambiar o qué necesitás que transmita el nuevo.","Identidad visual":"Compartí tu estrategia o referencias si ya las tenés y contanos dónde vas a aplicar la identidad.","Diagnóstico de redes":"Pasá los links de tus perfiles y contanos qué querés que revisemos o mejoremos.","Estrategia de redes y contenidos":"Pasá los links de tus redes, qué querés lograr y cuánto tiempo o equipo tenés para producir y publicar.","Gestión mensual de redes":"Pasá los perfiles y contanos qué canales querés delegar, qué ritmo de publicación necesitás y si también buscás atención de mensajes.","Ordená tu venta digital":"Contanos dónde llegan tus consultas, dónde se traba la venta y cómo compran hoy tus clientes.","Que vender no dependa solo de vos":"Contanos quién atiende o vende, qué termina dependiendo de vos y qué materiales usan hoy.","Diseño y web":"Contanos si necesitás una web, una tienda u otra pieza, qué materiales ya tenés y si hay una fecha importante.","Presentación comercial o institucional":"Contanos para quién es la presentación, qué querés lograr con ella y si ya tenés textos, diapositivas o referencias.","Otra idea o pedido puntual":"Contanos qué querés hacer, qué ya tenés y si hay una fecha importante."};
 const ayuda = document.getElementById('cMsgHelp');
 const ayudaGeneral = "Contanos qué querés resolver. Si tenés una web o un perfil, podés compartir el link.";
 function refrescarConsulta() { ayuda.textContent = preguntas[sel.value] || ayudaGeneral; }
