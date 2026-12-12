@@ -48,7 +48,6 @@ a{color:#0D3D35}a:hover{color:#4E6A52}
 @keyframes mt-counter{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 .mt-wheel{animation:mt-wheel 54s linear infinite}
 .mt-counter{animation:mt-counter 54s linear infinite}
-@media (max-width: 900px){.mt-hero{height:auto!important;min-height:980px;align-items:flex-start!important;padding-top:56px!important}.mt-wheelwrap{top:auto!important;bottom:-170px;transform:translateX(-50%)!important;width:600px!important}}
 .ad-opt{position:relative;display:inline-flex}.ad-opt input{position:absolute;opacity:0;width:1px;height:1px}.ad-opt span{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid #C9CFC0;color:#0D3D35;font-weight:700;cursor:pointer;box-sizing:border-box}.ad-opt input:checked+span{background:#0D3D35;border-color:#0D3D35;color:#FFFFFF}.ad-opt input:focus-visible+span{outline:3px solid #6F9400;outline-offset:2px}.ad-opt span:hover{border-color:#0D3D35}
 @keyframes mt-al{0%,12%{transform:translateY(var(--o))}45%,85%{transform:none}100%{transform:translateY(var(--o))}}
 .mt-al{animation:mt-al 5s cubic-bezier(.5,0,.2,1) infinite}
@@ -72,62 +71,132 @@ a{color:#0D3D35}a:hover{color:#4E6A52}
 .mt-track{scrollbar-width:none;-ms-overflow-style:none}.mt-track::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion: reduce){.mt-in,.mt-in2,.mt-in3,.mt-float,.mt-float-pill,.mt-pulse,.mt-spin,.mt-reveal,.mt-wheel,.mt-counter,.mt-al,.mt-dot,.mt-lit,.mt-in-l,.mt-in-r,.mt-grow,.mt-ring,.mk-ring,.mk-dot,.cu-cell,.cu-core,.cm-msg,.cm-node,.gc-hop{animation:none}}
 </style>
-<style>html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}</style>
+<style>
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:80px}
+.mast,.cover{--ink:#0d3d35;--lime:#bbd435;color:var(--ink)}
+.mast{position:sticky;top:0;z-index:30;background:white;border-bottom:1px solid #e6ebe4}
+.mast nav,.cover{max-width:1180px;margin:auto;padding-inline:5%;display:flex;align-items:center;justify-content:space-between}
+.mast nav{height:76px;gap:20px}
+.mast a,.cover a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:inherit;font-weight:700}
+.brand{gap:10px;letter-spacing:.16em;font-size:19px}
+#links{display:flex;gap:clamp(16px,2.2vw,36px);font-size:15px}
+#links[hidden],#toggle[hidden]{display:none}
+#links a:last-child{border-bottom:3px solid #ff7a3d}
+#links a:hover,.actions a+a:hover{text-decoration:underline;text-underline-offset:5px}
+.mast .talk,.actions a:first-child{border-radius:50px;background:var(--ink);color:white;padding:0 22px}
+.mast .talk{order:3;font-size:15px}
+.mast .talk:hover,.actions a:first-child:hover{background:var(--lime);color:var(--ink)}
+.cover{padding-block:clamp(48px,6vw,92px);gap:3%;background:#f5f6ef;box-shadow:0 0 0 100vmax #f5f6ef;clip-path:inset(0 -100vmax);overflow-x:clip}
+.intro{width:54%}
+.label{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin:0 0 24px}
+.label:before{content:"";width:10px;height:10px;flex:none;border-radius:50%;background:var(--lime)}
+.cover h1{font-size:clamp(58px,6.9vw,90px);font-weight:800;line-height:1.03;letter-spacing:-.058em;margin:0}
+.cover em{display:block;width:fit-content;background:linear-gradient(transparent 82%,var(--lime) 82% 96%,transparent 96%)}
+.lead{max-width:490px;font-size:clamp(18px,1.55vw,21px);margin:28px 0 32px;color:#344944}
+.actions{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;font-size:16px}
+.actions a:first-child{min-height:54px;gap:18px}
+.actions span{font-size:22px}
+.actions a+a{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#83948d}
+.portrait{width:43%;position:relative;aspect-ratio:1}
+.portrait img{position:absolute;inset:4%;width:92%;height:92%;object-fit:cover;object-position:39% center;border-radius:50% 50% 50% 8%}
+.portrait svg{position:absolute;width:100%;overflow:visible}
+@media(max-width:1050px){
+.mast nav{height:64px;gap:14px}
+.mast .talk{order:0;margin-left:auto;padding:0 16px}
+#toggle{display:flex;align-items:center;gap:8px;border:none;background:none;color:inherit;font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0}
+#toggle i{width:19px;height:6px;border-block:2px solid}
+#toggle[aria-expanded=true] i{display:none}
+#links{position:absolute;inset:100% 0 auto;background:white;flex-direction:column;gap:0;padding:8px 5% 18px;max-height:calc(100dvh - 100px);overflow:auto;box-shadow:0 18px 24px #0d3d3515}
+#links a{min-height:52px;border-top:1px solid #e6ebe4}
+#links a:last-child{border-bottom:none}
+.mast:has(#toggle[hidden]) nav{height:auto;min-height:64px;flex-wrap:wrap}
+.mast:has(#toggle[hidden]) #links{position:static;width:100%}
+.actions{gap:6px 14px;font-size:15px}
+}
+@media(max-width:760px){
+.cover{flex-direction:column;align-items:flex-start;padding:36px 6% 30px;gap:22px}
+.intro{width:100%}
+.cover h1{font-size:clamp(40px,13vw,74px)}
+.cover em{display:block}
+.label{font-size:14px;margin-bottom:18px}
+.lead{font-size:17px;line-height:1.48;margin:20px 0 24px}
+.portrait{width:min(93%,380px);align-self:center}
+.actions{justify-content:center}
+.actions a:first-child{justify-content:center;flex:auto;min-height:50px}
+.actions a+a{justify-content:center;flex:auto}
+section:not(#inicio){padding-block:60px!important}
+.mt-reveal{animation:none!important}
+}
+@media(max-width:480px){
+.brand{font-size:15px;gap:6px;letter-spacing:.1em}
+.brand img{width:34px;height:auto}
+.mast .talk{font-size:13px;padding:0 12px}
+.mast nav{gap:10px}
+.actions a{width:100%}
+}
+@media(max-width:365px){#toggle span{position:absolute;clip-path:inset(50%)}#toggle{justify-content:center;width:44px}#toggle[aria-expanded=true]:after{content:"×";font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
 </head>
 <body>
 <div style="font-family: var(--font-sans); color: #24332F; background: #FFFFFF; line-height: 1.55; font-size: var(--fs-body)">
 
-<header style="position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.86); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid #ECEEE8">
-<nav aria-label="Principal" style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
-<a href="#inicio" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0D3D35; min-height: 44px">
-<img src="assets/motus-logo.png" alt="" style="height: 26px; width: auto; display: block">
-<span style="font-weight: 800; font-size: 18px; letter-spacing: 0.16em">MOTUS</span>
-</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; font-size: var(--fs-small); font-weight: 500">
-<a href="#senales" style="text-decoration: none; color: #3B4A46">Señales</a>
-<a href="#metodologia" style="text-decoration: none; color: #3B4A46">Metodología</a>
-<a href="#disciplinas" style="text-decoration: none; color: #3B4A46">Disciplinas</a>
-<a href="#servicios" style="text-decoration: none; color: #3B4A46">Servicios</a>
-<a href="#preguntas" style="text-decoration: none; color: #3B4A46">Preguntas</a>
-<a href="motuslab/" style="text-decoration: none; background: #FF7A3D; color: #0D3D35; font-weight: 800; padding: 10px 18px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">MotusLab</a>
-<a href="#autodiagnostico" style="text-decoration: none; background: #0D3D35; color: #FFFFFF; font-weight: 700; padding: 10px 18px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Autodiagnóstico gratis</a>
+<header class="mast">
+<nav aria-label="Principal">
+<a class="brand" href="#inicio"><img src="assets/motus-logo.png" width="44" height="24" alt="">MOTUS</a>
+<a class="talk" href="#contacto">Hablemos ↓</a>
+<button hidden type="button" id="toggle" aria-expanded="false" aria-controls="links"><span>Menú</span><i></i></button>
+<div id="links">
+<a href="#servicios">Servicios</a>
+<a href="#metodologia">Cómo trabajamos</a>
+<a href="#autodiagnostico">Autodiagnóstico</a>
+<a href="#preguntas">Preguntas frecuentes</a>
+<a href="motuslab/">MotusLab ↗</a>
 </div>
 </nav>
 </header>
-
-<section id="inicio" class="mt-hero" style="position: relative; overflow: hidden; height: clamp(660px, 56vw, 860px); display: flex; align-items: center; padding: 48px 24px; box-sizing: border-box">
-<div class="mt-wheelwrap" aria-hidden="true" style="position: absolute; top: 50%; left: calc(100% - 6vw); width: clamp(580px, 52vw, 800px); aspect-ratio: 1 / 1; transform: translate(-50%, -50%)">
-<div class="mt-wheel" style="position: absolute; inset: 0">
-<svg viewBox="0 0 100 100" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible"><circle cx="50" cy="50" r="46" fill="none" stroke="#0D3D35" stroke-opacity="0.22" stroke-width="0.25" stroke-dasharray="0.8 0.8"></circle><circle cx="50" cy="50" r="31" fill="none" stroke="#789479" stroke-opacity="0.4" stroke-width="0.2"></circle><circle cx="50" cy="50" r="17" fill="#F4F5F0"></circle><g stroke="#0D3D35" stroke-opacity="0.12" stroke-width="0.2"><line x1="50" y1="50" x2="50.00" y2="4.00"></line><line x1="50" y1="50" x2="89.84" y2="27.00"></line><line x1="50" y1="50" x2="89.84" y2="73.00"></line><line x1="50" y1="50" x2="50.00" y2="96.00"></line><line x1="50" y1="50" x2="10.16" y2="73.00"></line><line x1="50" y1="50" x2="10.16" y2="27.00"></line></g><circle cx="65.50" cy="23.15" r="0.9" fill="#789479"></circle><circle cx="81.00" cy="50.00" r="1.3" fill="#BBD435"></circle><circle cx="65.50" cy="76.85" r="0.9" fill="#789479"></circle><circle cx="34.50" cy="76.85" r="1.3" fill="#BBD435"></circle><circle cx="19.00" cy="50.00" r="0.9" fill="#789479"></circle><circle cx="34.50" cy="23.15" r="1.3" fill="#BBD435"></circle></svg>
-<div style="position: absolute; left: 50%; top: 4%; width: 0; height: 0"><span class="mt-counter" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; background: #0D3D35; color: #FFFFFF; font-weight: 700; font-size: clamp(15px, 1.25vw, 19px); padding: 12px 24px; border-radius: 999px; box-shadow: 0 8px 24px rgba(13,61,53,0.12)">Estrategia</span></div>
-<div style="position: absolute; left: 89.84%; top: 27%; width: 0; height: 0"><span class="mt-counter" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; background: #BBD435; color: #0D3D35; font-weight: 700; font-size: clamp(15px, 1.25vw, 19px); padding: 12px 24px; border-radius: 999px; box-shadow: 0 8px 24px rgba(13,61,53,0.12)">Cultura</span></div>
-<div style="position: absolute; left: 89.84%; top: 73%; width: 0; height: 0"><span class="mt-counter" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; background: #0D3D35; color: #FFFFFF; font-weight: 700; font-size: clamp(15px, 1.25vw, 19px); padding: 12px 24px; border-radius: 999px; box-shadow: 0 8px 24px rgba(13,61,53,0.12)">Liderazgo</span></div>
-<div style="position: absolute; left: 50%; top: 96%; width: 0; height: 0"><span class="mt-counter" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; background: #789479; color: #FFFFFF; font-weight: 700; font-size: clamp(15px, 1.25vw, 19px); padding: 12px 24px; border-radius: 999px; box-shadow: 0 8px 24px rgba(13,61,53,0.12)">Personas</span></div>
-<div style="position: absolute; left: 10.16%; top: 73%; width: 0; height: 0"><span class="mt-counter" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; background: #BBD435; color: #0D3D35; font-weight: 700; font-size: clamp(15px, 1.25vw, 19px); padding: 12px 24px; border-radius: 999px; box-shadow: 0 8px 24px rgba(13,61,53,0.12)">Stakeholders</span></div>
-<div style="position: absolute; left: 10.16%; top: 27%; width: 0; height: 0"><span class="mt-counter" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; background: #0D3D35; color: #FFFFFF; font-weight: 700; font-size: clamp(15px, 1.25vw, 19px); padding: 12px 24px; border-radius: 999px; box-shadow: 0 8px 24px rgba(13,61,53,0.12)">Reputación</span></div>
+<script>
+(()=>{
+ const bar=document.querySelector('.mast'), toggle=document.getElementById('toggle'), links=document.getElementById('links');
+ const small=matchMedia('(max-width:1050px)');
+ function menu(open){
+  toggle.hidden=!small.matches;
+  links.hidden=small.matches&&!open;
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.firstElementChild.textContent=open?'Cerrar':'Menú';
+ }
+ menu(false);
+ small.addEventListener('change',()=>menu(false));
+ toggle.onclick=()=>menu(links.hidden);
+ document.addEventListener('click',e=>{if(!bar.contains(e.target)||e.target.closest('a'))menu(false)});
+ document.addEventListener('focusin',e=>{if(!bar.contains(e.target))menu(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&small.matches&&!links.hidden){menu(false);toggle.focus()}});
+})();
+</script>
+<section id="inicio" class="cover">
+<div class="intro">
+<p class="label">Consultoría en comunicación y marca</p>
+<h1>Todo en una<br> misma <em>dirección.</em></h1>
+<p class="lead">Ayudamos a que tus equipos entiendan la estrategia, la lleven a la práctica y cumplan lo que tu marca promete.</p>
+<div class="actions"><a href="#servicios">Explorar servicios <span aria-hidden="true">↓</span></a><a href="#autodiagnostico">Autodiagnóstico gratis</a></div>
 </div>
-<span class="mt-pulse" style="position: absolute; left: 50%; top: 50%; width: 26%; aspect-ratio: 1 / 1; border-radius: 50%; background: #FFFFFF; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px #E2E5DC, 0 0 0 22px rgba(187,212,53,0.14)"></span>
-<img src="assets/motus-logo.png" alt="" style="position: absolute; left: 50%; top: 50%; width: 17%; height: auto; transform: translate(-50%, -50%)">
-</div>
-<div style="position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto">
-<div style="max-width: 600px">
-<p class="mt-in" style="margin: 0 0 18px; font-size: var(--fs-body-l); font-weight: 700; color: #4E6A52">MOTUS · Consultora estratégica</p>
-<h1 class="mt-in2" style="margin: 0 0 24px; font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--ls-display); font-weight: 800; color: #0D3D35">Todo en una misma dirección.</h1>
-<p class="mt-in3" style="margin: 0 0 36px; font-size: var(--fs-lead); line-height: var(--lh-lead); color: #3B4A46">Conectamos estrategia, marca, cultura y comunicación para que lo que tu organización es, hace y comunica avance alineado.</p>
-<div class="mt-in3" style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#autodiagnostico" style="text-decoration: none; background: #0D3D35; color: #FFFFFF; font-weight: 700; padding: 15px 28px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Hacer el autodiagnóstico gratis</a>
-<a href="#servicios" style="text-decoration: none; color: #0D3D35; font-weight: 700; padding: 15px 18px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Ver servicios ›</a>
-</div>
-</div>
+<div class="portrait" aria-hidden="true">
+<img src="assets/senales/02-mensajes.jpg?v=371b7b47" alt="" fetchpriority="high">
+<svg viewBox="0 0 500 500" fill="none">
+<ellipse cx="250" cy="257" rx="301" ry="117" transform="rotate(-34 250 257)" stroke="#c3df37" stroke-width="2"/>
+<circle cx="120" cy="423" r="11" fill="#c3df37"/>
+<circle cx="439" cy="49" r="7" fill="#0d3d35"/>
+</svg>
 </div>
 </section>
-
 <section aria-labelledby="sintesis-titulo" style="padding: 72px 24px 104px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 72px; align-items: flex-start">
 <div class="mt-reveal" style="flex: 1 1 340px; min-width: 0; max-width: 460px">
 <p style="margin: 0 0 14px; font-family: var(--font-mono); font-size: var(--fs-caption); letter-spacing: var(--ls-caps); text-transform: uppercase; color: #4E6A52">MOTUS en síntesis</p>
 <h2 id="sintesis-titulo" style="margin: 0 0 16px; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); font-weight: 800; color: #0D3D35">Experiencia construida en terreno. <span style="color: var(--verde-vivo)">Una sola mirada.</span></h2>
-<p style="margin: 0; font-size: var(--fs-body-l); color: #3B4A46">Acompañamos a organizaciones que necesitan que su estrategia, su cultura y su comunicación avancen juntas.</p>
+<p style="margin: 0; font-size: var(--fs-body-l); color: #3B4A46">Trabajamos con líderes y equipos de Comunicación, Marca y Cultura para que cada área sepa cómo contribuir a los objetivos de la organización.</p>
 </div>
 <ul style="flex: 1 1 520px; min-width: 0; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #DDE1D6">
 <li class="mt-reveal" style="display: grid; grid-template-columns: clamp(72px, 11vw, 140px) 1fr; gap: 8px clamp(16px, 2.5vw, 28px); align-items: center; padding: 28px 0; border-top: 1px solid #DDE1D6">
